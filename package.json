@@ -1,0 +1,12 @@
+{
+  "name": "scar-os",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["apps/web"],
+  "scripts": {
+    "dev": "npm run dev --workspace @scar-os/web",
+    "build": "npm run build --workspace @scar-os/web",
+    "lint": "npm run lint --workspace @scar-os/web"
+  },
+  "engines": { "node": ">=20.9" }
+}
