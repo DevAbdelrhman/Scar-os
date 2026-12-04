@@ -1,5 +1,7 @@
-import type { Metadata } from "next";
-import { PublicDivisionsPage } from "@/components/public-site";
+import { DivisionsPage, divisionsMetadata } from "@/components/public/pages/divisions-page";
 
-export const metadata: Metadata = { title: "Divisions", description: "Eight connected technology and creative disciplines from SCAR GROUP." };
-export default function DivisionsPage() { return <PublicDivisionsPage />; }
+export const metadata = divisionsMetadata("en");
+
+export default function Page() {
+  return <DivisionsPage locale="en" />;
+}

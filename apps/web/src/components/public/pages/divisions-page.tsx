@@ -1,0 +1,84 @@
+import Link from "next/link";
+import { getStaticCase } from "@/content/case-studies";
+import { divisions } from "@/content/divisions";
+import type { Locale } from "@/i18n/config";
+import { fmt, getDictionary, localeHref } from "@/i18n";
+import { pageMetadata } from "@/i18n/metadata";
+import { ArrowForward } from "../icons";
+import { CtaBand, PageIntro } from "../page-parts";
+import { PublicShell } from "../public-shell";
+import { SectionRail } from "../section-rail";
+
+export function divisionsMetadata(locale: Locale) {
+  const t = getDictionary(locale);
+  return pageMetadata({ locale, path: "/divisions", title: t.meta.divisions.title, description: t.meta.divisions.description });
+}
+
+export function DivisionsPage({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
+  const d = t.divisionsPage;
+  const href = (path: string) => localeHref(locale, path);
+
+  return (
+    <PublicShell locale={locale}>
+      <PageIntro title={d.title} lead={d.lead} />
+      <SectionRail label={d.index} items={divisions.map((x) => ({ id: x.slug, name: x.name }))} />
+
+      <div className="ps-container ps-divisions">
+        {divisions.map((division, i) => (
+          <article key={division.slug} id={division.slug} className="ps-division" aria-labelledby={`${division.slug}-title`}>
+            <header className="ps-division-head">
+              <p className="ps-index">
+                <span className="ps-index-num" dir="ltr">
+                  {String(i + 1).padStart(2, "0")} / {String(divisions.length).padStart(2, "0")}
+                </span>
+              </p>
+              <h2 id={`${division.slug}-title`} className="ps-division-name" lang="en">
+                {division.name}
+              </h2>
+              <p className="ps-lead">{division.unit[locale]}</p>
+            </header>
+            <div className="ps-division-body">
+              <div>
+                <h3 className="ps-division-label">{d.deliver}</h3>
+                <p className="ps-division-service">
+                  <strong>{division.service.title[locale]}.</strong> {division.service.line[locale]}
+                </p>
+                <ul className="ps-capabilities">
+                  {division.capabilities[locale].map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="ps-division-actions">
+                {division.work?.length ? (
+                  <div>
+                    <h3 className="ps-division-label">{d.work}</h3>
+                    <ul>
+                      {division.work.map((slug) => {
+                        const c = getStaticCase(slug);
+                        return c ? (
+                          <li key={slug}>
+                            <Link className="ps-link" href={href(`/projects/${slug}`)}>
+                              {c.title}
+                              <ArrowForward />
+                            </Link>
+                          </li>
+                        ) : null;
+                      })}
+                    </ul>
+                  </div>
+                ) : null}
+                <Link className="ps-btn" href={`${href("/contact")}?service=${division.slug}#form`}>
+                  {fmt(d.discuss, { name: division.name })}
+                </Link>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <CtaBand locale={locale} heading={d.cta} />
+    </PublicShell>
+  );
+}
