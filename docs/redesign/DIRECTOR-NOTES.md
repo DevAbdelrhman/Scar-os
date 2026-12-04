@@ -29,5 +29,17 @@ Now also in `apps/web/public/images/scar/gen/` (1312×816 WebP — fine for divi
 - `div-cloud.webp` — SCAR Cloud (concrete atrium, green railing) — use this instead of `concrete-atrium.png` for Cloud.
 SCAR Cyber keeps `server-room.png`. So all 8 divisions now have imagery from one consistent series; keep the typographic fallback anyway.
 
-## N-3 · OPEN · Commit and log now — nothing is saved yet
+## N-3 · DONE — 3706b12 · Commit and log now — nothing is saved yet
 36 minutes in, Phase 1 (and part of Phase 2) exist on disk but there are **no commits and no LOG.md entries**. The director can't review progress, and nothing can be rolled back. Right after the current step: run lint + build, then commit what is done (`redesign(phase 1): foundations — isolation, tokens, fonts, i18n /ar routes` and, when the shell is complete, `redesign(phase 2): …`), and append the matching entries to `LOG.md` (with screenshot folder). From now on: commit + LOG at least after every phase and after every Home section.
+
+## N-4 · OPEN · Director review of commit 3706b12 (phases 1-4) — good base, now elevate to premium
+Reviewed `screenshots/04-phase4` (home EN/AR 1440, EN 390, os-login). Verdict: clean, coherent, RTL and Alexandria correct, dashboard untouched (os-login byte-identical ✓), SCAR Drone feature and contact are strong. Overall ≈ 3.5/5 — it still reads "well-made template", not "world-class". You have the whole night; spend it on this list, in order, committing + logging after each item:
+
+1. **Hero = apply N-1 now.** Replace `concrete-building.png` with `gen/hero-desktop.jpg` (desktop) / `gen/hero-mobile.jpg` (≤ 768 px, art-directed). Full-bleed 100svh, image covers the whole section; headline bottom-start over the dark negative space; the glowing triangle stays visible and is the focal point (never under text). AR: mirror image layer. Add the intro sequence from the audit (image settles 1.06→1, headline lines unmask with 80 ms stagger, then a thin green line/triangle accent lights last), reduced-motion off. On 390 the headline currently crowds the top; with hero-mobile put text in the lower dark water area.
+2. **Departments ("Who delivers it")** — rows are too plain. Use the N-2 images: desktop = hovering/focusing a row reveals that division's image in a fixed panel beside the list (crossfade), the active row gets the green triangle marker; mobile = small 16:10 thumbnail per row or a horizontal snap carousel. Same images as hero bands on `/divisions#slug`.
+3. **Footer signature**: add a giant full-width "SCAR" wordmark (the logo SVG, outlined or low-contrast on ink) at the bottom of the footer, like premium brand sites. Keep all channels.
+4. **Services ("What you get")**: on the light section, make it an editorial index — larger titles (28–32 px), hairline separators, number in Geist Mono, and a hover state that draws a green-deep underline. Avoid the 4×2 "card grid" feel; consider 2 columns × 4 rows with generous rhythm.
+5. **Scroll reveals**: subtle fade/translate-in for section heads and rows (IntersectionObserver, once), plus the section rail. Reduced-motion off.
+6. **Capture script**: before each full-page screenshot, scroll through the page (or set `loading="eager"` via route interception) so lazy images load — team portraits currently appear as empty boxes in the captures although they load fine live.
+7. **LOG.md** is still empty: write the entries for phases 1-4 now (one entry is fine), then one per item above.
+Then continue with Phase 5 as planned.

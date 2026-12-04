@@ -204,7 +204,7 @@ async function formStates(name, route, fill, endpoint, lang = "en") {
     await fill(page);
     await page.locator("form .ps-form-submit").last().click();
     await page.waitForTimeout(state === "loading" ? 300 : 700);
-    const form = page.locator("form").last();
+    const form = page.locator("form.ps-form, .ps-form-success").last();
     await form.scrollIntoViewIfNeeded();
     await form.screenshot({ path: path.join(outDir, `${name}_form-${state}_${lang}_1440.png`) });
     report.checks[`${name}Form_${state}_${lang}`] = { payloadKeys: payload ? Object.keys(payload) : null, payload };

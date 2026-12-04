@@ -71,7 +71,7 @@ export const en = {
       lines: ["We build what", "moves business", "forward."],
       lead: "SCAR GROUP brings software, AI, cybersecurity, creative and cloud together: eight connected disciplines, one team, from Assiut, Egypt.",
       scroll: "Scroll to the next section",
-      imageAlt: "A monolithic concrete building over a still, black reflecting pool at dusk",
+      imageAlt: "A monolithic concrete building cut by a tall triangle of green light, reflected in still black water",
     },
     facts: {
       label: "SCAR in facts",

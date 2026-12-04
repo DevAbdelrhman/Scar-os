@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { scarDrone } from "@/content/case-studies";
 import { fetchCaseStudies } from "@/content/case-studies-api";
@@ -15,22 +15,64 @@ import { SectionHead } from "../section-head";
 import { SectionRail } from "../section-rail";
 import { TeamGrid } from "../team-grid";
 
-// Home hero source: swap this one object for a future high-res still (or add `video`) — nothing else changes.
-const HERO = { src: "/images/scar/concrete-building.png", width: 1264, height: 848 };
+// Home hero (N-1): art-directed stills. Swap the sources here; nothing else changes.
+// `portrait` must match the media query in styles/public/sections.css (hero block).
+const HERO = {
+  landscape: { src: "/images/scar/gen/hero-desktop.jpg", width: 2752, height: 1536 },
+  portrait: { src: "/images/scar/gen/hero-mobile.jpg", width: 1536, height: 2752 },
+  portraitMedia: "(max-width: 48em), (max-aspect-ratio: 4/5)",
+  landscapeMedia: "(min-width: 48.0625em) and (min-aspect-ratio: 4/5)",
+};
 
-function HeroSignal({ align, className }: { align: string; className: string }) {
+// The triangle built into the building, measured on each still (image pixels): its two legs
+// down to the waterline, and its reflection in the water.
+const SIGNAL = {
+  landscape: { box: [2752, 1536], legs: "M1667 1019 L1747 404 L1817 1019", reflection: "M1671 1055 L1748 1536 L1813 1055", water: [1055, 1536] },
+  portrait: { box: [1536, 2752], legs: "M610 1527 L704 733 L797 1527", reflection: "M617 1578 L710 2190 L790 1578", water: [1578, 2190] },
+} as const;
+
+function HeroSignal({ shape }: { shape: keyof typeof SIGNAL }) {
+  const g = SIGNAL[shape];
+  const id = `ps-reflect-${shape}`;
   return (
-    <svg className={className} viewBox="0 0 1264 848" preserveAspectRatio={`${align} slice`} aria-hidden="true">
+    <svg
+      className={`ps-hero-signal ps-hero-signal--${shape}`}
+      viewBox={`0 0 ${g.box[0]} ${g.box[1]}`}
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
       <defs>
-        <linearGradient id={`ps-reflect-${align}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#39FF14" stopOpacity="0.85" />
+        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1={g.water[0]} x2="0" y2={g.water[1]}>
+          <stop offset="0" stopColor="#39FF14" stopOpacity="0.9" />
           <stop offset="1" stopColor="#39FF14" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <line className="ps-seam-glow" x1="1005.5" y1="197" x2="1005.5" y2="381" />
-      <line className="ps-seam" x1="1005.5" y1="197" x2="1005.5" y2="381" pathLength={1} />
-      <line className="ps-seam-reflection" x1="999" y1="540" x2="999" y2="700" stroke={`url(#ps-reflect-${align})`} pathLength={1} />
+      <path className="ps-seam-glow" d={g.legs} />
+      <path className="ps-seam" d={g.legs} pathLength={1} />
+      <path className="ps-seam-reflection" d={g.reflection} stroke={`url(#${id})`} pathLength={1} />
     </svg>
+  );
+}
+
+function HeroPicture({ alt }: { alt: string }) {
+  const common = { alt, sizes: "100vw" };
+  const {
+    props: { srcSet: portrait },
+  } = getImageProps({ ...common, ...HERO.portrait });
+  const {
+    props: { srcSet: landscape, ...img },
+  } = getImageProps({ ...common, ...HERO.landscape, fetchPriority: "high" });
+  return (
+    <>
+      {/* One preload per art-directed source; the browser fetches only the one whose media matches. */}
+      <link rel="preload" as="image" imageSrcSet={portrait} imageSizes="100vw" media={HERO.portraitMedia} fetchPriority="high" />
+      <link rel="preload" as="image" imageSrcSet={landscape} imageSizes="100vw" media={HERO.landscapeMedia} fetchPriority="high" />
+      <picture className="ps-hero-picture">
+        <source media={HERO.portraitMedia} srcSet={portrait} sizes="100vw" />
+        {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
+        <img {...img} srcSet={landscape} className="ps-hero-img" decoding="async" />
+      </picture>
+    </>
   );
 }
 
@@ -59,20 +101,11 @@ export async function HomePage({ locale }: { locale: Locale }) {
       {/* ---------- Hero ---------- */}
       <section className="ps-hero" aria-labelledby="hero-title">
         <div className="ps-hero-media">
-          <Image
-            className="ps-hero-img"
-            src={HERO.src}
-            alt={h.hero.imageAlt}
-            fill
-            preload
-            fetchPriority="high"
-            sizes="100vw"
-          />
-          {/* The signal: a seam of green light drawn into the building's slit, and its reflection.
-              Two copies match the image crop (centre on wide screens, right edge on portrait). */}
-          <HeroSignal align="xMidYMid" className="ps-hero-signal ps-hero-signal--wide" />
-          <HeroSignal align="xMaxYMid" className="ps-hero-signal ps-hero-signal--narrow" />
-          <div className="ps-hero-grade" />
+          <HeroPicture alt={h.hero.imageAlt} />
+          {/* Lights last: the triangle in the building is traced in green, then its reflection. */}
+          <HeroSignal shape="landscape" />
+          <HeroSignal shape="portrait" />
+          <div className="ps-hero-shade" />
           <div className="ps-grain" />
         </div>
         <div className="ps-container ps-hero-content">
