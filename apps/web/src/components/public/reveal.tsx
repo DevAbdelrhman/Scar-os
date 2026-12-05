@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { whenIdle } from "./when-idle";
 
 // Section heads and list rows that fade/translate in once as they enter the viewport (N-4.5).
 const TARGETS = [
@@ -41,29 +42,48 @@ export function Reveal() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".public-site");
     if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-
-    const items = [...root.querySelectorAll<HTMLElement>(TARGETS)].filter((el) => !el.closest(".ps-hero, .ps-menu"));
-    items.forEach((el) => {
-      // Small stagger among siblings in the same list.
-      const index = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
-      el.style.setProperty("--ps-reveal-delay", `${Math.min(index % 6, 5) * 60}ms`);
-      el.classList.add("ps-reveal");
+    let observer: IntersectionObserver | undefined;
+    // Deferred to idle (B3), and no forced layout: the observer's first report says where each item
+    // is. Items on screen (or already scrolled past) are left alone; items below the fold are hidden
+    // while off screen and fade in when they arrive. Content stays visible until then.
+    const cancel = whenIdle(() => {
+      const items = [...root.querySelectorAll<HTMLElement>(TARGETS)].filter((el) => !el.closest(".ps-hero, .ps-menu"));
+      const armed = new WeakSet<Element>();
+      root.dataset.reveal = "on";
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const el = entry.target as HTMLElement;
+            if (!armed.has(el)) {
+              armed.add(el);
+              // An empty box means the item sits in a section that is not rendered yet
+              // (content-visibility, B3), so it is off screen: arm it like any other below the fold.
+              const box = entry.boundingClientRect;
+              const laidOut = box.width > 0 || box.height > 0;
+              if (entry.isIntersecting || (laidOut && box.top < window.innerHeight)) {
+                observer?.unobserve(el);
+                continue;
+              }
+              // Small stagger among siblings in the same list.
+              const index = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+              el.style.setProperty("--ps-reveal-delay", `${Math.min(index % 6, 5) * 60}ms`);
+              el.classList.add("ps-reveal");
+              continue;
+            }
+            if (!entry.isIntersecting) continue;
+            el.classList.add("is-in");
+            observer?.unobserve(el);
+          }
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      );
+      items.forEach((el) => observer?.observe(el));
     });
-    root.dataset.reveal = "on";
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("is-in");
-          observer.unobserve(entry.target);
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
-    );
-    items.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
+    return () => {
+      cancel();
+      observer?.disconnect();
+    };
   }, [pathname]);
 
   return null;

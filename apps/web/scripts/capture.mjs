@@ -56,6 +56,10 @@ async function settle(page) {
       [...document.images].map((img) => (img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; setTimeout(r, 8000); }))),
     );
     document.querySelectorAll(".ps-reveal").forEach((el) => el.classList.add("is-in"));
+    // Off-screen sections skip rendering (content-visibility, B3); a full-page shot needs them all.
+    const style = document.createElement("style");
+    style.textContent = ".public-site .ps-main > .ps-section { content-visibility: visible !important; }";
+    document.head.append(style);
     window.scrollTo(0, 0);
   });
   await page.waitForLoadState("networkidle").catch(() => {});

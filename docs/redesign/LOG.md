@@ -386,3 +386,33 @@ Phases 1–4 were built together before the first commit, so they share one comm
 - Checks: lint and build ✓.
 - Screenshots: `screenshots/06-polish/b2/footer-mark_{1440,390}_{before,after}.png`, plus `cmp_{1440,390}.png` (before on top, after below).
 - Known issues: none.
+
+## B3 (N-8.3) · `/ar` performance · 10:45
+- Lighthouse mobile, production build (`next start -p 3001`), Performance / Accessibility / Best practices / SEO. The machine is noisy (the owner's dev server runs on 3000), so the after state was run 3 times per page:
+
+  | Page | Before (8e5ff4b, 1 run) | After (3 runs) | TBT after |
+  |---|---|---|---|
+  | `/ar` | **71** / 100 / 100 / 100, TBT 1410 ms | **82, 88, 86** / 100 / 100 / 100 | 700, 470, 550 ms |
+  | `/` | **80** / 100 / 100 / 100, TBT 770 ms | **94, 95, 90** / 100 / 100 / 100 | 270, 240, 400 ms |
+
+  - For reference, the night run (N-7) gave `/ar` 79, 84, 80 and `/` 91.
+  - LCP is 1.1 s and CLS 0 everywhere, before and after.
+- Done:
+  1. **`content-visibility: auto`** on `.ps-main > .ps-section` (`contain-intrinsic-size: auto 56rem`). Off-screen sections skip style and layout until they come near.
+     - Lighthouse Style & Layout fell from about 2.5 s to 1.2–1.7 s (4× CPU), and the first document long task from 560 ms to about 250 ms.
+     - Print and full-page captures force sections visible: an `@media print` rule, and `capture.mjs` `settle()`.
+     - Full pages are pixel-identical to the A2 captures apart from the B1/B2 changes.
+  2. **Reveal, rail and surface watcher deferred to idle** (new `when-idle.ts`: `requestIdleCallback` with a 1.5 s timeout, falling back to `setTimeout`).
+  3. **Reveal no longer forces layout.**
+     - The IntersectionObserver's first report decides: items on screen or scrolled past are left alone; items below the fold (including those in unrendered sections, which report an empty box) are hidden off screen and fade in on arrival.
+     - Checked on `/`, `/ar` (390), `/about` and `/ar/divisions`: 0 hidden items in view; every armed item revealed after scrolling (38, 38, 27, 25).
+  4. Checked for hydrated components that could be server components:
+     - the client components are the header and menu, forms, the division index (hover state), rail, reveal, surface watcher, ambient video, `html-lang` and the language link;
+     - each needs the browser, and converting them would not reduce hydration of the server-rendered tree, so none were changed.
+- Files: `components/public/when-idle.ts` (new), `reveal.tsx`, `section-rail.tsx`, `surface-watch.tsx`; `styles/public/base.css`; `scripts/capture.mjs`.
+- Checks: lint ✓, build ✓, smoke tests 38/38. Server 3001 stopped; the owner's dev server on 3000 is still running.
+- Known issues / needs director:
+  - `/ar` is still just under 90 (median 86). What remains is React hydration (`1bd05…`, about 250–320 ms tasks) and a second document layout on `/ar`, most likely when Alexandria swaps in.
+    - `app/layout.tsx` loads Alexandria with `preload: false` because the root layout is shared and English pages don't use it.
+    - Preloading it would likely remove that relayout on `/ar`, but English pages would download it too. That trade-off is the director's call; not changed.
+  - Raw Lighthouse JSON is not committed (5 MB); it was kept locally.

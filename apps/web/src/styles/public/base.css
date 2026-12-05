@@ -143,6 +143,20 @@ html:has(> body > .public-site) {
     position: relative;
   }
 
+  /* B3: the browser skips style and layout for content sections that are off screen until they
+     come near, which is most of the first-load main-thread work on long pages (Arabic shaping
+     included). "auto" remembers a section's real height once it has been rendered. */
+  & .ps-main > .ps-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 56rem;
+  }
+
+  @media print {
+    & .ps-main > .ps-section {
+      content-visibility: visible;
+    }
+  }
+
   /* Light surface: the same paper Home uses. The dark-surface text, line and signal tokens are
      remapped here, so any component dropped into a light section reads correctly (A2). */
   & .ps-light {

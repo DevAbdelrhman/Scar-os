@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { formatNumber, indexDir } from "@/i18n/number";
 import { Triangle } from "./icons";
+import { whenIdle } from "./when-idle";
 
 /**
  * Slim vertical section rail for long pages (desktop only). The green triangle marks the section in view.
@@ -13,17 +14,24 @@ export function SectionRail({ locale, label, items }: { locale: Locale; label: s
   const [active, setActive] = useState<string | undefined>(undefined);
 
   useEffect(() => {
-    const targets = items.map((item) => document.getElementById(item.id)).filter((el): el is HTMLElement => !!el);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
-        else if (window.scrollY < (targets[0]?.offsetTop ?? 0) - window.innerHeight / 2) setActive(undefined);
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    targets.forEach((t) => observer.observe(t));
-    return () => observer.disconnect();
+    let observer: IntersectionObserver | undefined;
+    // Not needed for the first paint (the rail stays hidden until a section is in view): idle (B3).
+    const cancel = whenIdle(() => {
+      const targets = items.map((item) => document.getElementById(item.id)).filter((el): el is HTMLElement => !!el);
+      observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible[0]) setActive(visible[0].target.id);
+          else if (window.scrollY < (targets[0]?.offsetTop ?? 0) - window.innerHeight / 2) setActive(undefined);
+        },
+        { rootMargin: "-45% 0px -50% 0px" },
+      );
+      targets.forEach((t) => observer?.observe(t));
+    });
+    return () => {
+      cancel();
+      observer?.disconnect();
+    };
   }, [items]);
 
   return (

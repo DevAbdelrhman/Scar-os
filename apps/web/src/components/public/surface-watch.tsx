@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { whenIdle } from "./when-idle";
 
 /**
  * Fixed elements that float over the page (marked `data-surface-probe`: the header, the section
@@ -34,10 +35,14 @@ export function SurfaceWatch() {
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    // The page starts on a dark hero, which is the default: the first probe can wait for idle (B3).
+    const cancel = whenIdle(() => {
+      update();
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+    });
     return () => {
+      cancel();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
