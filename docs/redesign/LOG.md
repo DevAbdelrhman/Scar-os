@@ -160,3 +160,20 @@ Phases 1–4 were built together before the first commit, so they share one comm
   - The list of removable rules moves to `99-REPORT-FINAL.md` as a follow-up for the dashboard team.
 - Why: the director is right. Without a session, /os, /os/profile, /os/team and /portal render the login page, so my before/after comparison never covered the authenticated screens.
 - Checks: lint ✓ · build ✓ · `git diff 6fe424d -- globals.css` empty ✓
+
+## 5.4 · Phase 5 close: image warnings, capture · 02:54 · commit b7da382
+- Done:
+  - Division thumbs and panel frames get a positioned parent at every width, so the `fill` warning is gone on Home.
+  - The first `/divisions` image, which is the LCP, loads eagerly.
+- Files: `styles/public/sections.css`, `division-index.tsx`, `pages/divisions-page.tsx`.
+- Checks:
+  - lint ✓ · build ✓
+  - `capture 05-phase5`:
+    - `/os/login` pixel-identical to 00-before at 1440 and 390 ✓
+    - 0 console warnings or errors outside the deliberate 404 routes.
+    - Contact and careers forms: same payload keys, `language` follows the page.
+    - Validation blocks the request in EN and AR.
+  - The desktop division crossfade still works.
+- Screenshots: `screenshots/05-phase5/`
+- Self-score (Phase 5 overall): 4.5.
+- Known issues: the AR 404 still logs the dev-only "script tag" message; production is clean.
