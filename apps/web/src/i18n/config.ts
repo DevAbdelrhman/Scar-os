@@ -26,6 +26,8 @@ export function pick<T>(value: Localized<T>, locale: Locale): T {
 const LATIN_RUN = /(?<![{A-Za-z\d])[A-Za-z0-9](?:[A-Za-z0-9+#.°/&'-]*[A-Za-z0-9+#°])?(?: [A-Za-z0-9](?:[A-Za-z0-9+#.°/&'-]*[A-Za-z0-9+#°])?)*/gu;
 
 export function isolateLatin(text: string): string {
+  // URLs, emails and paths must stay byte-exact: isolates inside an href break the link.
+  if (/^(https?:|mailto:|tel:|\/|#)/.test(text) || /^[^\s@]+@[^\s@]+$/.test(text)) return text;
   return text.replace(LATIN_RUN, (run) => `⁦${run}⁩`);
 }
 

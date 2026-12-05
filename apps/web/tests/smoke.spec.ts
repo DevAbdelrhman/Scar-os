@@ -27,6 +27,24 @@ for (const path of ["/about", "/divisions", "/projects", "/projects/scar-drone",
   });
 }
 
+const TEAM_SLUGS = ["abdelrhman-elshnawy", "omar-khalifa", "mohamed-wahid", "ahmed-ashraf", "menna-emad", "mohamed-mostafa", "menna-ahmed", "alzhraa-adel", "manar-wahid", "abdallah-saed"];
+
+test("arabic pages keep URLs out of bidi isolation", async ({ page }) => {
+  test.setTimeout(120_000);
+  // Bidi isolates (U+2066-U+2069) inside an href/src break the link or asset.
+  for (const url of ["/ar", "/ar/about", "/ar/divisions", "/ar/projects/scar-drone", "/ar/contact", "/ar/careers", ...TEAM_SLUGS.map((slug) => `/ar/team/${slug}`)]) {
+    await page.goto(url, { waitUntil: "domcontentloaded" });
+    const broken = await page.evaluate(() =>
+      [...document.querySelectorAll("[href],[src],[srcset],[poster]")].flatMap((el) =>
+        ["href", "src", "srcset", "poster"]
+          .map((attr) => el.getAttribute(attr) ?? "")
+          .filter((value) => /[⁦-⁩]/.test(value)),
+      ),
+    );
+    expect(broken, url).toEqual([]);
+  }
+});
+
 test("employee profile does not expose editable fields unauthenticated", async ({ page }) => {
   await page.goto("/os/profile");
   await expect(page.getByLabel("Display name")).toHaveCount(0);

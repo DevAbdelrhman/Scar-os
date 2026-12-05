@@ -266,3 +266,13 @@ Phases 1–4 were built together before the first commit, so they share one comm
 - Known issues / needs director:
   - `/ar` Performance stays below 90 (79–84, cause TBT) and `/about` sits around 90.
   - The Lighthouse re-run after 809b135 was **blocked by the session's permission check**. I did not work around it, so the effect of 809b135 on the scores is not measured. The report gives the command to re-run it.
+
+## A0 · Keep URLs out of bidi isolation · 09:51
+- Done:
+  - Verified the director's patch to `isolateLatin()` (`apps/web/src/i18n/config.ts`). URLs, emails, `tel:`/`mailto:`, paths and `#` anchors are now left byte-exact.
+  - Scanned `href`, `src`, `srcset`, `poster` and `action` on 21 pages (all `/ar` pages, all 10 `/ar/team/*`, plus `/` and `/projects/scar-drone`): 0 attributes contain U+2066–U+2069.
+  - New smoke test `arabic pages keep URLs out of bidi isolation` covers `/ar`, about, divisions, the case study, contact, careers and all 10 team profiles.
+  - The test was checked against the unpatched file and fails as it should (it caught `⁦https⁩://⁦scar-drone.vercel.app/ar⁩`); with the patch it passes on desktop and mobile.
+- Files: `src/i18n/config.ts` (director's patch), `tests/smoke.spec.ts`.
+- Checks: lint ✓, build ✓, new test 2/2.
+- Known issues: none.
