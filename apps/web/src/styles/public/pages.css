@@ -1433,3 +1433,64 @@
     }
   }
 }
+
+/* ---------- Light surfaces on inner pages (A2) ----------
+   Same paper as Home's light sections; tokens are remapped by .ps-light (base.css).
+   Images and the #39FF14 signal stay on dark. */
+.public-site {
+  /* Divisions: the overview index on a full-width paper band. */
+  & .ps-jump-band {
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  & .ps-jump-band .ps-jump {
+    margin-bottom: 0;
+  }
+
+  & .ps-jump-band .ps-jump a:hover {
+    background: var(--ps-paper-2);
+  }
+
+  /* Divisions: every other block on paper. The paper runs edge to edge (box-shadow spread,
+     clipped top and bottom), so it needs no wrapper and adds no horizontal overflow. */
+  & .ps-division {
+    border-top-color: transparent;
+  }
+
+  & .ps-division--light {
+    box-shadow: 0 0 0 100vmax var(--ps-paper);
+    clip-path: inset(0 -100vmax);
+  }
+
+  & .ps-division:target {
+    border-top-color: var(--ps-signal);
+  }
+
+  /* Team profile: the details read as a paper sheet below the dark intro. */
+  & .ps-profile-body.ps-light {
+    margin-top: clamp(2.5rem, 4vw, 3.5rem);
+    padding: 0.25rem clamp(1.5rem, 1rem + 2vw, 3rem) 1rem;
+  }
+
+  & .ps-profile-body.ps-light .ps-profile-block:first-child {
+    border-top: 0;
+  }
+
+  /* Contact + careers: the form on paper, like Home contact. */
+  & .ps-form-panel.ps-light {
+    align-self: start;
+    padding: clamp(1.75rem, 1rem + 2.5vw, 3.5rem);
+  }
+
+  @media (max-width: 63.99em) {
+    & .ps-profile-body.ps-light,
+    & .ps-form-panel.ps-light {
+      margin-inline: calc(-1 * var(--ps-gutter));
+      padding-inline: var(--ps-gutter);
+    }
+  }
+
+  & .ps-cta-band.ps-light {
+    border-top: 0;
+  }
+}

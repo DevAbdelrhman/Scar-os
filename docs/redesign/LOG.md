@@ -302,3 +302,27 @@ Phases 1–4 were built together before the first commit, so they share one comm
 - Verified by eye on `/ar`, `/ar/about`, `/ar/divisions`, the case study, a team profile and the 404, at 1440 and 390. EN is unchanged (`01 / 08`).
 - Screenshots: `screenshots/06-polish/a1/*_{1440,390}.png` (home-shead, home-services, home-dindex, home-rail, about-timeline, about-steps, div-jump, div-index, case-steps, case-status, team-index, 404, en-*).
 - Known issues: the "السحابة وDevOps" join is visible in `div-jump_390`; it is fixed in B1.
+
+## A2 · Light sections on inner pages · 10:04
+- Done:
+  - `.ps-light` now remaps the dark-surface tokens (`--ps-fg`, `--ps-fg-2`, `--ps-fg-3`, the line tokens, `--ps-signal` → `#167A06`, glow). Any component placed on paper reads correctly, with no per-component overrides.
+    - Existing light sections are pixel-identical after the change: Home services and contact, About approach, case-study mission and the Contact directory, EN/AR at 1440/390. The two diffs were scroll and header capture offsets only.
+    - The ink-button hover inside light sections keeps the bright line through a new `--ps-signal-lit` token.
+  - Per page (hero and intro stay dark everywhere):
+    - `/about`: "How we work" is light. Story is dark. "How a project runs" was already light. Recognition and team stay dark.
+    - `/divisions`: the overview index sits on a full-width paper band, and every other division block is light (2, 4, 6, 8).
+      - Full-bleed is done with a box-shadow spread plus `clip-path`, so there is no wrapper and no overflow.
+      - Reveal now animates the block's children, so the paper doesn't slide.
+    - `/projects`: the closing CTA band is light. `CtaBand` gained a `light` prop.
+    - `/projects/scar-drone`: "Wireless leaks beyond the walls" (the problem) is light, along with the existing mission. The video hero, solution and agents stay dark.
+    - `/team/[slug]`: the details (focus areas, background, role, toolkit, highlights, links) are a paper sheet below the dark intro. It is full-bleed on mobile, and the sticky portrait stays on dark.
+    - `/contact` and `/careers`: the form sits on a paper panel, like Home contact, and is full-bleed on mobile. The Contact directory stays light.
+    - `/insights`: the topics section is on paper. `/privacy`: the policy body is on paper.
+- Files: `styles/public/tokens.css`, `base.css`, `pages.css` (new A2 block); `page-parts.tsx`, `reveal.tsx`; `pages/about-page.tsx`, `case-study-page.tsx`, `divisions-page.tsx`, `projects-page.tsx`, `team-member-page.tsx`, `simple-pages.tsx`.
+- Checks:
+  - lint and build ✓.
+  - axe (WCAG 2.1 AA plus best practices): 0 violations on 10 routes × EN/AR × 1440/390.
+  - No horizontal overflow on any captured page.
+  - The focus ring on paper is `#167A06` (the existing `.ps-light :focus-visible` rule).
+- Screenshots: `screenshots/06-polish/a2/<page>_{1440,390}.png` (about, divisions, projects, projects_scar-drone, team_omar-khalifa, contact, careers, insights, privacy, ar_divisions, ar_contact, ar_team_omar-khalifa).
+- Known issues: the section rail still draws its dark box over paper; that is fixed in A3.

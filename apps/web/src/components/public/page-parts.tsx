@@ -37,10 +37,10 @@ export function ImageBand({ src, alt, priority = false, className = "" }: { src:
 }
 
 /** Closing invitation used at the foot of inner pages. */
-export function CtaBand({ locale, heading, line }: { locale: Locale; heading: string; line?: string }) {
+export function CtaBand({ locale, heading, line, light = false }: { locale: Locale; heading: string; line?: string; light?: boolean }) {
   const t = getDictionary(locale);
   return (
-    <section className="ps-section ps-cta-band">
+    <section className={`ps-section ps-cta-band${light ? " ps-light" : ""}`}>
       <div className="ps-container ps-cta-inner">
         <div>
           <h2 className="ps-h2">{heading}</h2>

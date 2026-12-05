@@ -71,7 +71,7 @@ export async function ProjectsPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <CtaBand locale={locale} heading={p.nextHeading} line={p.nextLine} />
+      <CtaBand locale={locale} heading={p.nextHeading} line={p.nextLine} light />
     </PublicShell>
   );
 }

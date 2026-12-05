@@ -28,27 +28,29 @@ export function DivisionsPage({ locale }: { locale: Locale }) {
       <SectionRail locale={locale} label={d.index} items={divisions.map((x) => ({ id: x.slug, name: x.name }))} />
 
       {/* Overview: all eight at a glance before the long blocks (N-6). */}
-      <nav className="ps-container ps-jump" aria-label={d.index}>
-        <ol>
-          {divisions.map((division, i) => (
-            <li key={division.slug}>
-              <a href={`#${division.slug}`}>
-                <span className="ps-jump-num ps-mono" dir={indexDir(locale)}>
-                  {formatNumber(i + 1, locale)}
-                </span>
-                <span className="ps-jump-name" lang="en">
-                  {division.name}
-                </span>
-                <span className="ps-jump-line">{division.service.title[locale]}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <div className="ps-light ps-jump-band">
+        <nav className="ps-container ps-jump" aria-label={d.index}>
+          <ol>
+            {divisions.map((division, i) => (
+              <li key={division.slug}>
+                <a href={`#${division.slug}`}>
+                  <span className="ps-jump-num ps-mono" dir={indexDir(locale)}>
+                    {formatNumber(i + 1, locale)}
+                  </span>
+                  <span className="ps-jump-name" lang="en">
+                    {division.name}
+                  </span>
+                  <span className="ps-jump-line">{division.service.title[locale]}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
 
       <div className="ps-container ps-divisions">
         {divisions.map((division, i) => (
-          <article key={division.slug} id={division.slug} className="ps-division" aria-labelledby={`${division.slug}-title`}>
+          <article key={division.slug} id={division.slug} className={`ps-division${i % 2 ? " ps-light ps-division--light" : ""}`} aria-labelledby={`${division.slug}-title`}>
             <figure className="ps-division-media">
               <DivisionVisual
                 name={division.name}

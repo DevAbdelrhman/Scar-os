@@ -121,7 +121,7 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
 
       <SectionRail locale={locale} label={t.a11y.sections} items={rail} />
 
-      <section id="problem" className="ps-section" aria-labelledby="problem-title">
+      <section id="problem" className="ps-section ps-light" aria-labelledby="problem-title">
         <div className="ps-container">
           <SectionHead locale={locale} index={1} total={total} name={s.problem} title={c.problem.heading[locale]} lead={c.problem.lead[locale]} id="problem-title" className="ps-shead--split" />
           <ul className="ps-triad">
@@ -135,7 +135,7 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
         </div>
       </section>
 
-      <section id="solution" className="ps-section ps-section--tight-top" aria-labelledby="solution-title">
+      <section id="solution" className="ps-section" aria-labelledby="solution-title">
         <div className="ps-container ps-solution">
           <div>
             <SectionHead locale={locale} index={2} total={total} name={s.solution} title={c.solution.heading[locale]} id="solution-title" />

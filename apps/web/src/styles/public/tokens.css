@@ -51,6 +51,8 @@
   --ps-signal: #39ff14;
   --ps-signal-deep: #167a06;
   --ps-signal-glow: rgba(57, 255, 20, 0.28);
+  /* The raw light, for dark elements (an ink button) that sit inside a light section. */
+  --ps-signal-lit: #39ff14;
 
   /* Type */
   --ps-font-latin: "Sora Variable", "Sora Fallback", Arial, sans-serif;

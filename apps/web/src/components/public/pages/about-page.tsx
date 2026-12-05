@@ -36,7 +36,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
       <ImageBand src="/images/scar/concrete-atrium.png" alt={t.home.about.imageAlt} priority />
       <SectionRail locale={locale} label={t.a11y.sections} items={rail} />
 
-      <section id="how" className="ps-section" aria-labelledby="how-title">
+      <section id="how" className="ps-section ps-light" aria-labelledby="how-title">
         <div className="ps-container ps-split">
           <SectionHead locale={locale} index={1} total={total} name={a.sections.how} title={a.how.heading} id="how-title" />
           <div className="ps-split-body">
@@ -49,7 +49,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section id="story" className="ps-section ps-section--tight-top" aria-labelledby="story-title">
+      <section id="story" className="ps-section" aria-labelledby="story-title">
         <div className="ps-container">
           <SectionHead locale={locale} index={2} total={total} name={a.sections.story} title={a.story.heading} id="story-title" />
           <ol className="ps-timeline">

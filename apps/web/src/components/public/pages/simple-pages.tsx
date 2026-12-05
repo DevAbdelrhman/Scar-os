@@ -26,7 +26,7 @@ export function InsightsPage({ locale }: { locale: Locale }) {
     <PublicShell locale={locale}>
       <PageIntro title={p.title} lead={p.lead} />
       <ImageBand src="/images/scar/coast-texture.png" alt={p.imageAlt} priority className="ps-band--short" />
-      <section className="ps-section" aria-labelledby="topics-title">
+      <section className="ps-section ps-light" aria-labelledby="topics-title">
         <div className="ps-container ps-split">
           <h2 id="topics-title" className="ps-h2">
             {p.topicsHeading}
@@ -86,7 +86,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
               </Link>
             </p>
           </div>
-          <div id="form" className="ps-form-panel">
+          <div id="form" className="ps-form-panel ps-light">
             <LeadForm
               locale={locale}
               t={t.forms}
@@ -161,7 +161,7 @@ export function CareersPage({ locale }: { locale: Locale }) {
               <Image src="/images/journey/faculty-01.webp" alt="" fill sizes="(min-width: 64em) 35vw, 100vw" />
             </figure>
           </div>
-          <div id="apply" className="ps-form-panel">
+          <div id="apply" className="ps-form-panel ps-light">
             <h2 className="ps-h3 ps-form-heading">{c.formHeading}</h2>
             <CareerForm locale={locale} t={t.forms} privacyHref={localeHref(locale, "/privacy")} />
           </div>
@@ -186,7 +186,7 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
       <PageIntro title={p.title}>
         <p className="ps-muted">{p.updated}</p>
       </PageIntro>
-      <section className="ps-section ps-section--tight-top">
+      <section className="ps-section ps-light">
         <div className="ps-container">
           <dl className="ps-policy">
             {p.items.map((item) => (

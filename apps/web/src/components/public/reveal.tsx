@@ -23,7 +23,7 @@ const TARGETS = [
   ".ps-topics > li",
   ".ps-policy > div",
   ".ps-directory > li",
-  ".ps-division",
+  ".ps-division > *",
   ".ps-about-figure",
   ".ps-recognition",
   ".ps-feature-body",

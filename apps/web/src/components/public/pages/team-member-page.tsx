@@ -72,7 +72,7 @@ export function TeamMemberPage({ locale, slug }: { locale: Locale; slug: string 
                 </p>
               ) : null}
             </div>
-            <div className="ps-profile-body">
+            <div className="ps-profile-body ps-light">
               <div className="ps-profile-block">
                 <h2 className="ps-profile-label">{s.focus}</h2>
                 <ul className="ps-chips">
