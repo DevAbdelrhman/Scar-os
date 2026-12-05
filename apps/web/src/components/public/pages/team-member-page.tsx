@@ -44,9 +44,11 @@ export function TeamMemberPage({ locale, slug }: { locale: Locale; slug: string 
     <PublicShell locale={locale} closing>
       <section className="ps-profile-hero" aria-labelledby="member-name">
         <div className="ps-container ps-profile-grid">
-          <figure className="ps-profile-photo">
-            <Image src={member.photo} alt={member.name[locale]} fill preload sizes="(min-width: 64em) 36vw, 100vw" />
-          </figure>
+          <div className="ps-profile-aside">
+            <figure className="ps-profile-photo">
+              <Image src={member.photo} alt={member.name[locale]} fill preload sizes="(min-width: 64em) 36vw, 100vw" />
+            </figure>
+          </div>
           <div className="ps-profile-main">
             <div className="ps-profile-head">
               <Link className="ps-back" href={`${href("/about")}#team`}>

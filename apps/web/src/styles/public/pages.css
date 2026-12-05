@@ -1035,7 +1035,8 @@
       align-items: start;
     }
 
-    & .ps-profile-photo {
+    /* Sticky on a wrapper: next/image fill needs its own parent to stay position: relative. */
+    & .ps-profile-aside {
       position: sticky;
       top: calc(var(--ps-header-h) + 2rem);
     }
