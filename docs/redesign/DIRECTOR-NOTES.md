@@ -50,3 +50,10 @@ But the `05-globals-css` "dashboard before/after" check is not real coverage: wi
 
 ## N-6 · DONE — 648dadc, 2d12ea0, 398fcdd, fecf23c, 8215a34, 9a9c32d · After Phase 5: second premium pass on inner pages
 When Phase 5 is done, apply the same bar you applied to Home to: `/about`, `/divisions`, `/projects/scar-drone`, `/team/[slug]`, `/contact`, `/careers` (EN + AR, 1440 + 390). Look for: plain list/text blocks that could use the generated imagery or the drone/journey photos, weak vertical rhythm, sections without a clear focal point. Commit + LOG per page. Then write `99-REPORT-FINAL.md`.
+
+## N-7 · DONE — 809b135, 68d50fa, ff9ec03 · Final QA + report (then stop)
+Reviewed live /about and /projects/scar-drone: consistent with Home, strong. globals.css confirmed identical to 6fe424d ✓. Last steps:
+1. **Lighthouse (mobile)** on a production build, not the dev server: `npm run build` then `next start -p 3001` (from apps/web), run `npx lighthouse` (no package.json change) for `/`, `/ar`, `/about`, `/projects/scar-drone`, `/contact`. Record the 4 scores per page in the report; fix anything under 90 that is in scope. Stop the 3001 server afterwards; leave the owner's dev server on 3000 running.
+2. Full capture `node scripts/capture.mjs 99-final`.
+3. Write `docs/redesign/99-REPORT-FINAL.md` for the **owner (non-technical reader first)**: a short "what changed" summary per page with before/after screenshot pairs (00-before vs 99-final), Lighthouse table, what still needs the owner (content approvals, real case studies, the inert placeholder social links, API needed for forms), the dashboard follow-ups (DASHBOARD-BUGS.md + the globals.css prune list), and **how to review**: `git log --oneline 6fe424d..HEAD`, run `npm run dev`, URLs to open. Do **not** push or open a PR — the owner will do that after review.
+4. Commit, then print `Night run complete: docs/redesign/99-REPORT-FINAL.md` and stop.
