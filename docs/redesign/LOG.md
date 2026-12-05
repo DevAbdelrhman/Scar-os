@@ -247,3 +247,22 @@ Phases 1–4 were built together before the first commit, so they share one comm
   - lint ✓ · build ✓ · smoke 36/36 ✓
   - axe: 0 violations on 11 routes × EN/AR × 1440/390 (production) ✓
   - Final vitals table in 99-REPORT-FINAL.md.
+
+## N-7 · Final QA and report · 03:46
+- Done:
+  - Lighthouse mobile on the production build (`next start -p 3001`), all runs recorded in the report:
+    | Page | Perf | A11y | Best practices | SEO | Extra Perf runs |
+    |---|---|---|---|---|---|
+    | `/` | 91 | 100 | 100 | 100 | n/a |
+    | `/ar` | 79 | 100 | 100 | 100 | 84, 80 |
+    | `/about` | 85 | 100 | 100 | 100 | 95, 89 |
+    | `/projects/scar-drone` | 92 | 100 | 100 | 100 | n/a |
+    | `/contact` | 97 | 100 | 100 | 100 | n/a |
+  - In-scope fix for TBT (809b135): no viewport prefetch for the logo or the language switch.
+  - 68d50fa: the sticky profile portrait moved to a wrapper, clearing a `next/image` warning that the capture caught.
+  - Server 3001 stopped; the owner's dev server on 3000 is still running.
+  - `capture 99-final`: `/os/login` pixel-identical (1440 and 390); the only console messages are dev-only ones on the 404 routes.
+  - `99-REPORT-FINAL.md` written for the owner.
+- Known issues / needs director:
+  - `/ar` Performance stays below 90 (79–84, cause TBT) and `/about` sits around 90.
+  - The Lighthouse re-run after 809b135 was **blocked by the session's permission check**. I did not work around it, so the effect of 809b135 on the scores is not measured. The report gives the command to re-run it.
