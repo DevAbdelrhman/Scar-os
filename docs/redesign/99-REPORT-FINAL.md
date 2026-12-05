@@ -160,7 +160,7 @@ Two fixes during Phase 5 brought these numbers down:
   - Arabic dashboard rows are reversed twice (`globals.css:844–845`).
 - **Unused public styles in `globals.css`.**
   - About 470 lines of rules that only the old public site used: 401 selectors over 69 class names, such as `.public-page`, `.public-footer*`, `.hero-art`, `.orbit*`, `.service-card`, `.department-*`, `.case-study-*`, `.contact-*` and `.team-card`. They are harmless, because the new site doesn't use those classes.
-  - A removal was prepared (commit `a3052e0`) and then **reverted** (`5d57cc9`, director note N-5). Without a login, the dashboard screens could not be checked.
+  - A removal was prepared (commit `a3052e0`) and then **reverted** (`f4d9cd4`, director note N-5). Without a login, the dashboard screens could not be checked.
   - The exact list is preserved in that commit: `git show a3052e0 -- apps/web/src/app/globals.css`. The dashboard team can apply it after checking the logged-in screens.
 
 ---
