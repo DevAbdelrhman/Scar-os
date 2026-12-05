@@ -23,6 +23,9 @@ export type StaticCaseStudy = {
     video: { webm: string; mp4: string };
     detail: string;
     detailAlt: Localized;
+    /** Wide product image that closes the agents section (N-6). */
+    exploded: string;
+    explodedAlt: Localized;
   };
   problem: { heading: Localized; lead: Localized; items: Item[] };
   solution: { heading: Localized; items: Item[] };
@@ -56,6 +59,11 @@ const rawScarDrone: StaticCaseStudy = {
     detailAlt: {
       en: "The SCAR drone: four arms, two antennas, a GPS puck and the flight-controller board",
       ar: "درون SCAR: أربع أذرع وهوائيان ووحدة GPS ولوحة التحكم في الطيران",
+    },
+    exploded: "/images/drone/drone-exploded-dark.jpg",
+    explodedAlt: {
+      en: "Exploded view of the SCAR drone: frame, arms, propellers and electronics laid out apart",
+      ar: "منظر مفكّك لدرون SCAR: الهيكل والأذرع والمراوح والإلكترونيات منفصلة",
     },
   },
   problem: {

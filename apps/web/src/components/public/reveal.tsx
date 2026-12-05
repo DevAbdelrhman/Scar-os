@@ -28,6 +28,7 @@ const TARGETS = [
   ".ps-recognition",
   ".ps-feature-body",
   ".ps-cta-inner",
+  ".ps-case-exploded",
 ].join(",");
 
 /**

@@ -169,6 +169,9 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
               </li>
             ))}
           </ul>
+          <figure className="ps-case-exploded">
+            <Image src={c.media.exploded} alt={c.media.explodedAlt[locale]} fill sizes="(min-width: 80em) 80rem, 100vw" />
+          </figure>
         </div>
       </section>
 

@@ -363,6 +363,27 @@
   }
 
   /* ---------- Divisions page ---------- */
+  /* Case study: exploded product view closing the agents section (N-6) */
+  & .ps-case-exploded {
+    position: relative;
+    margin: clamp(3rem, 6vw, 5rem) 0 0;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid var(--ps-line);
+  }
+
+  & .ps-case-exploded img {
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+
+  @media (max-width: 47.99em) {
+    & .ps-case-exploded {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
   /* Divisions overview index (N-6) */
   & .ps-jump {
     margin-bottom: clamp(3rem, 6vw, 5rem);
