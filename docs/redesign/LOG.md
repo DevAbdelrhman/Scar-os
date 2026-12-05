@@ -229,3 +229,11 @@ Phases 1–4 were built together before the first commit, so they share one comm
 - Files: `pages/simple-pages.tsx`, `styles/public/pages.css`.
 - Checks: lint ✓ · build ✓ · 1440 EN and AR, 390 AR ✓ · no overflow ✓
 - Self-score: 4.5.
+
+## N-6.6 · Careers: "Apply" jump · 03:06 · commit 9a9c32d
+- Done:
+  - On mobile the form came after the whole "Why SCAR" block and photo.
+  - The intro now has a signal button with a down arrow, labelled with the existing `formHeading` (EN "Apply", AR "قدّموا الآن"). It jumps to `#apply`, landing 168 px from the top, below the header.
+  - Otherwise the page is already balanced at 1440 (why + photo | form), so nothing else changes.
+- Checks: lint ✓ · build ✓ · 1440 EN and 390 AR ✓ · jump verified ✓ · no overflow ✓
+- Self-score: 4.
