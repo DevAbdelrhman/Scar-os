@@ -177,3 +177,25 @@ Phases 1–4 were built together before the first commit, so they share one comm
 - Screenshots: `screenshots/05-phase5/`
 - Self-score (Phase 5 overall): 4.5.
 - Known issues: the AR 404 still logs the dev-only "script tag" message; production is clean.
+
+## N-6.1 · About: journey photo strip · 02:57 · commit 648dadc
+- Done:
+  - Under the story timeline, which was text-only, three real journey photos (`journey/hackathon-01`, `faculty-02`, `hackathon-02`) form a staggered strip; the middle frame sits one step lower so the row reads as a sequence.
+  - The photos are monochrome and regain colour on hover.
+  - 390: a scroll-snap row that bleeds to the screen edge and starts at the inline start, so it mirrors in AR.
+  - Alt text in EN and AR describes only what the photos show.
+- Files: `pages/about-page.tsx`, `styles/public/pages.css`, `reveal.tsx`, both dictionaries.
+- Checks: lint ✓ · build ✓ · 1440 EN and 390 AR visual ✓ · no overflow ✓
+- Self-score: 4.5.
+
+## N-6.2 · Divisions: overview index · 02:59 · commit 2d12ea0
+- Done:
+  - Under the intro, a 4×2 index (2×4 below 64em) shows all eight divisions: number, name and service line.
+  - Each tile jumps to its block, landing below the sticky header (152 px). The name turns green on hover.
+  - Tile content aligns to the top, so a wrapped line doesn't push its neighbours down (seen in AR at 390).
+- Files: `pages/divisions-page.tsx`, `styles/public/pages.css`, `reveal.tsx`.
+- Checks:
+  - lint ✓ · build ✓
+  - 1440 EN and 390 AR visual ✓ · the anchor jump works ✓ · no overflow ✓
+  - AR "السحابة وDevOps" renders in the right order.
+- Self-score: 4.5.
