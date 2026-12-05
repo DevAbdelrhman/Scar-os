@@ -1,10 +1,10 @@
 # Dashboard bugs seen during the public redesign (not fixed)
 
-These are in dashboard code, which the redesign must not change (`04-TASK-NIGHT-RUN.md` hard rules; decision 13 in `03-DECISIONS.md`). They are logged here for the dashboard team. Line numbers are from `apps/web/src/app/globals.css` after the Phase 5.2 prune (`a3052e0`). The original lines, from the audit at `6fe424d`, are in brackets.
+These are in dashboard code, which the redesign must not change (`04-TASK-NIGHT-RUN.md` hard rules; decision 13 in `03-DECISIONS.md`). They are logged here for the dashboard team. Line numbers are from `apps/web/src/app/globals.css`, which is unchanged since the audit (`6fe424d`).
 
 ## 1. The logo triangle on /os/login is magenta, not SCAR green
 
-- **Where:** `globals.css:261` (was `:439`)
+- **Where:** `globals.css:439`
   ```css
   .os-sidebar .scar-logo.inverse .scar-logo-mark, .login-card .scar-logo.inverse .scar-logo-mark { filter: invert(1); }
   ```
@@ -14,7 +14,7 @@ These are in dashboard code, which the redesign must not change (`04-TASK-NIGHT-
 
 ## 2. RTL: the sidebar and the header rows are reversed twice
 
-- **Where:** `globals.css:612–613` (was `:844–845`)
+- **Where:** `globals.css:844–845`
   ```css
   html[dir="rtl"] .sidebar-nav a { flex-direction: row-reverse; }
   html[dir="rtl"] .os-topbar, html[dir="rtl"] .portal-header, html[dir="rtl"] .panel-head { flex-direction: row-reverse; }

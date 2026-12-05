@@ -43,3 +43,10 @@ Reviewed `screenshots/04-phase4` (home EN/AR 1440, EN 390, os-login). Verdict: c
 6. **Capture script**: before each full-page screenshot, scroll through the page (or set `loading="eager"` via route interception) so lazy images load — team portraits currently appear as empty boxes in the captures although they load fine live.
 7. **LOG.md** is still empty: write the entries for phases 1-4 now (one entry is fine), then one per item above.
 Then continue with Phase 5 as planned.
+
+## N-5 · DONE — f4d9cd4 · Revert the globals.css cleanup (a3052e0) — dashboard can't be verified
+Reviewed 04b-premium: big step up (hero, division index, team portraits, footer wordmark) — ≈ 4.2/5, well done.
+But the `05-globals-css` "dashboard before/after" check is not real coverage: without a session `/os`, `/os/profile`, `/os/team` and `/portal` all render the **login page** (see `dash-after__os_1440.png`), so the authenticated dashboard screens were never compared. The owner's hard rule is "do not touch the dashboard"; leftover public CSS in `globals.css` is harmless because the new public site doesn't use those classes. Decision: **`git revert --no-edit a3052e0`** (a new revert commit, no history rewrite), confirm lint + build, and leave `globals.css` byte-identical to `6fe424d` for the rest of the run. Put the list of removable rules in `99-REPORT-FINAL.md` as a follow-up for the dashboard team instead.
+
+## N-6 · OPEN · After Phase 5: second premium pass on inner pages
+When Phase 5 is done, apply the same bar you applied to Home to: `/about`, `/divisions`, `/projects/scar-drone`, `/team/[slug]`, `/contact`, `/careers` (EN + AR, 1440 + 390). Look for: plain list/text blocks that could use the generated imagery or the drone/journey photos, weak vertical rhythm, sections without a clear focal point. Commit + LOG per page. Then write `99-REPORT-FINAL.md`.

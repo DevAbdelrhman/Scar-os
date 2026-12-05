@@ -138,3 +138,25 @@ Phases 1–4 were built together before the first commit, so they share one comm
   - lint ✓ · build ✓
 - Self-score: 4.5.
 - Known issues: authenticated dashboard screens could not be captured without credentials. The removed classes do not occur in any dashboard component.
+
+## 5.3 · Share cards, font-swap CLS fix, a11y audit, dashboard bug log · 02:39 · commit 770571a
+- Done:
+  - Branded 1200×630 OG and Twitter cards per language: `public/images/scar/og-{en,ar}.jpg`, made from the hero image, the real logo SVG, the tagline and the site fonts. The AR card is mirrored.
+  - CLS fix. A cold load of Home at 1440 shifted 0.115. Cause: the hero title cap `11ch` depends on the width of the "0" glyph, which differs between Sora and its fallback. Changes:
+    - The cap is now in em, at the same rendered width (EN 8.3em, AR 7.75em).
+    - A metric-matched `Sora Fallback` (local Arial, `size-adjust` measured in the browser) is used in the public stack only.
+  - axe-core (already in node_modules, nothing installed), WCAG 2.1 AA plus best practices: 0 violations on 11 routes × EN/AR × 1440/390. The AR 404 "region" finding happens only in dev; the production 404 is clean.
+  - `DASHBOARD-BUGS.md`: the magenta login triangle (`globals.css:439`) and the RTL double-reverse (`:844–845`), logged and not fixed.
+- Checks:
+  - CLS worst case 0.024 over 36 cold production loads (3 widths × 6 routes, with and without a 1.5 s font delay).
+  - Desktop hero lines unchanged (1 line each). lint ✓ · build ✓
+- Self-score: 4.5.
+- Known issues: no Lighthouse; it isn't installed and installing packages is not allowed. Lab Web Vitals are measured instead (see 99-REPORT-FINAL.md).
+
+## N-5 · Revert the globals.css cleanup · 02:39 · commit f4d9cd4
+- Done:
+  - `git revert` of a3052e0 as a new commit (no history rewrite). `globals.css` is byte-identical to `6fe424d` and stays so.
+  - `DASHBOARD-BUGS.md` line numbers point at the original file again.
+  - The list of removable rules moves to `99-REPORT-FINAL.md` as a follow-up for the dashboard team.
+- Why: the director is right. Without a session, /os, /os/profile, /os/team and /portal render the login page, so my before/after comparison never covered the authenticated screens.
+- Checks: lint ✓ · build ✓ · `git diff 6fe424d -- globals.css` empty ✓
