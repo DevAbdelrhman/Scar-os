@@ -81,6 +81,11 @@ export function SiteFooter({ locale, closing = false }: { locale: Locale; closin
           </ul>
         </div>
       </div>
+
+      {/* Signature: the wordmark at full width, outlined, set into the bottom edge. */}
+      <div className="ps-footer-mark" aria-hidden="true">
+        <Logo decorative className="ps-footer-logo" />
+      </div>
     </footer>
   );
 }

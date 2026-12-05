@@ -61,3 +61,16 @@ Phases 1–4 were built together before the first commit, so they share one comm
 - Screenshots: checked live; included in the next capture.
 - Self-score: 4.5. The hero now has a single focal point and it belongs to SCAR.
 - Known issues: none.
+
+## N-4.2 · Division imagery: Home crossfade index and /divisions bands (N-1, N-2) · 02:00 · commit 4b6eb72
+- Done:
+  - Every division has an image from the generated series: digital/ai/creative `.jpg`; marketing/media/labs/cloud `.webp` (Cloud uses the new `div-cloud.webp` instead of `concrete-atrium.png`); Cyber uses `server-room.png`. Alt text is written from what each image shows, in EN and AR.
+  - `content/division-media.ts` (server-only) resolves `gen/div-<slug>.{jpg,webp,png}` at render time, so new files are picked up automatically. A missing file renders a typographic panel with the triangle.
+  - Home "Who delivers it" is now `DivisionIndex`.
+    - Desktop (≥64em): a sticky 4:5 panel beside the list. Hovering or keyboard-focusing a row crossfades its image (opacity 0.6 s, a slight settle) and gives the row the green triangle, an indent and a green arrow.
+    - Mobile: each row has a 16:10 thumbnail at the start (mirrored in AR).
+  - `/divisions` opens each anchored division with the same image as a 21:9 band (16:10 on mobile). The `:target` division gets a green hairline.
+- Files: `components/public/division-index.tsx` (new), `content/division-media.ts` (new), `content/divisions.ts`, `pages/home-page.tsx`, `pages/divisions-page.tsx`, `styles/public/sections.css`, `styles/public/pages.css`.
+- Checks: lint ✓ · build ✓ · /os/login untouched · visual: Home 1440 hover state, Home AR 390, /divisions#media 1440 ✓
+- Self-score: 4.5.
+- Known issues: the 1312 px webp images display at most ~1265 px wide inside the container (not full-bleed), as N-2 requires.

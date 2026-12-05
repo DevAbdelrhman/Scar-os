@@ -311,8 +311,42 @@
     position: relative;
     background: var(--ps-ink);
     border-top: 1px solid var(--ps-line);
-    padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem) 2rem;
+    padding-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
     color: var(--ps-fg-2);
+    overflow: hidden;
+  }
+
+  /* Footer signature (N-4.3): the wordmark across the full width, outlined in a hairline,
+     its lower edge set into the bottom of the page. Only the triangle carries light. */
+  & .ps-footer-mark {
+    padding-inline: var(--ps-gutter);
+    margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+    margin-bottom: -2.6vw;
+    line-height: 0;
+    direction: ltr;
+  }
+
+  & .ps-footer-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    color: transparent;
+  }
+
+  & .ps-footer-logo g {
+    fill: rgba(245, 245, 245, 0.025);
+    stroke: rgba(245, 245, 245, 0.2);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  & .ps-footer-logo g path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  & .ps-footer-logo .ps-logo-signal {
+    filter: drop-shadow(0 0 1.2vw rgba(57, 255, 20, 0.45));
   }
 
   & .ps-footer-cta {

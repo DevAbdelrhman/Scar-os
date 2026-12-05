@@ -10,7 +10,7 @@ Format:
 
 ---
 
-## N-1 · DONE — 7e1e585 (hero) + N-4.2 commit (divisions) · New art-directed imagery (Gemini) — use it
+## N-1 · DONE — 7e1e585 (hero) + 4b6eb72 (divisions) · New art-directed imagery (Gemini) — use it
 New high-resolution images generated for this redesign (one consistent series: black & white concrete architecture, the ONLY colour is a single thin #39FF14 light; the green triangle in the hero is the SCAR logo mark built into the building). Files in `apps/web/public/images/scar/gen/`:
 - `hero-desktop.jpg` (2752×1536) — **the Home hero**. Building on the right, dark negative space on the left for the headline. For RTL (`/ar`) mirror it horizontally (`transform: scaleX(-1)` on the image layer only) so the text side stays empty. The image is already graded: no extra colour overlays; only a subtle dark gradient where text sits for contrast, and optional fine grain.
 - `hero-mobile.jpg` (1536×2752) — hero on portrait/mobile (`<picture>`/art-direction or `next/image` per breakpoint). Building upper half, dark water lower 40% for text.
@@ -21,7 +21,7 @@ New high-resolution images generated for this redesign (one consistent series: b
 - Hero headline sits over the dark area; verify contrast AA. The glowing triangle is the focal point — never cover it with text or UI.
 - Use `concrete-building.png` no longer as hero.
 
-## N-2 · DONE — N-4.2 commit · Remaining division images arrived (supersedes the "arrive later" part of N-1)
+## N-2 · DONE — 4b6eb72 · Remaining division images arrived (supersedes the "arrive later" part of N-1)
 Now also in `apps/web/public/images/scar/gen/` (1312×816 WebP — fine for division cards/panels, do not use them full-bleed above ~1400 px wide):
 - `div-marketing.webp` — SCAR Marketing (aerial city grid, green lines).
 - `div-media.webp` — SCAR Media (light through slats, one green beam).
