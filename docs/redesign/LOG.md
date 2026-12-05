@@ -199,3 +199,10 @@ Phases 1–4 were built together before the first commit, so they share one comm
   - 1440 EN and 390 AR visual ✓ · the anchor jump works ✓ · no overflow ✓
   - AR "السحابة وDevOps" renders in the right order.
 - Self-score: 4.5.
+
+## N-6.3 · Case study: exploded product view · 03:01 · commit 398fcdd
+- Done:
+  - The middle of the page was a long run of text sections. The exploded view of the drone (`drone/drone-exploded-dark.jpg`) now closes the "Four agents" section as a framed 2:1 figure (4:3 on mobile) on black.
+  - EN and AR alt text in `content/case-studies.ts` (`media.exploded`/`explodedAlt`).
+- Checks: lint ✓ · build ✓ · 1440 EN and 390 AR visual ✓ · no overflow ✓
+- Self-score: 4.
