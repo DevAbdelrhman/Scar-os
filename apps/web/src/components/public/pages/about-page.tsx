@@ -36,7 +36,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
       <ImageBand src="/images/scar/concrete-atrium.png" alt={t.home.about.imageAlt} priority />
       <SectionRail locale={locale} label={t.a11y.sections} items={rail} />
 
-      <section id="how" className="ps-section ps-light" aria-labelledby="how-title">
+      <section id="how" data-surface="light" className="ps-section ps-light" aria-labelledby="how-title">
         <div className="ps-container ps-split">
           <SectionHead locale={locale} index={1} total={total} name={a.sections.how} title={a.how.heading} id="how-title" />
           <div className="ps-split-body">
@@ -49,7 +49,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section id="story" className="ps-section" aria-labelledby="story-title">
+      <section id="story" data-surface="dark" className="ps-section" aria-labelledby="story-title">
         <div className="ps-container">
           <SectionHead locale={locale} index={2} total={total} name={a.sections.story} title={a.story.heading} id="story-title" />
           <ol className="ps-timeline">
@@ -80,7 +80,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section id="approach" className="ps-section ps-light" aria-labelledby="approach-title">
+      <section id="approach" data-surface="light" className="ps-section ps-light" aria-labelledby="approach-title">
         <div className="ps-container">
           <SectionHead locale={locale} index={3} total={total} name={a.sections.approach} title={a.approach.heading} id="approach-title" />
           <ol className="ps-steps">
@@ -97,7 +97,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section id="recognition" className="ps-section" aria-labelledby="recognition-title">
+      <section id="recognition" data-surface="dark" className="ps-section" aria-labelledby="recognition-title">
         <div className="ps-container">
           <SectionHead locale={locale} index={4} total={total} name={a.sections.recognition} title={a.recognition.heading} id="recognition-title" />
           <div className="ps-recognition">
@@ -128,7 +128,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section id="team" className="ps-section" aria-labelledby="team-title">
+      <section id="team" data-surface="dark" className="ps-section" aria-labelledby="team-title">
         <div className="ps-container">
           <SectionHead locale={locale} index={5} total={total} name={a.sections.team} title={a.team.heading} lead={a.team.lead} id="team-title" className="ps-shead--split" />
           <TeamGrid locale={locale} />

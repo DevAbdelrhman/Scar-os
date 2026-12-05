@@ -10,7 +10,7 @@ export function NotFoundPage({ locale }: { locale: Locale }) {
   const href = (path: string) => localeHref(locale, path);
   return (
     <PublicShell locale={locale}>
-      <section className="ps-nf" aria-labelledby="nf-title">
+      <section data-surface="dark" className="ps-nf" aria-labelledby="nf-title">
         <div className="ps-container ps-nf-inner">
           <p className="ps-nf-code" aria-hidden="true" dir={indexDir(locale)}>
             <span>4</span>

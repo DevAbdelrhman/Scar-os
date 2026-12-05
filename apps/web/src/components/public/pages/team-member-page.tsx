@@ -43,7 +43,7 @@ export function TeamMemberPage({ locale, slug }: { locale: Locale; slug: string 
 
   return (
     <PublicShell locale={locale} closing>
-      <section className="ps-profile-hero" aria-labelledby="member-name">
+      <section data-surface="dark" className="ps-profile-hero" aria-labelledby="member-name">
         <div className="ps-container ps-profile-grid">
           <div className="ps-profile-aside">
             <figure className="ps-profile-photo">

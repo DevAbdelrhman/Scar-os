@@ -26,7 +26,7 @@ export function InsightsPage({ locale }: { locale: Locale }) {
     <PublicShell locale={locale}>
       <PageIntro title={p.title} lead={p.lead} />
       <ImageBand src="/images/scar/coast-texture.png" alt={p.imageAlt} priority className="ps-band--short" />
-      <section className="ps-section ps-light" aria-labelledby="topics-title">
+      <section data-surface="light" className="ps-section ps-light" aria-labelledby="topics-title">
         <div className="ps-container ps-split">
           <h2 id="topics-title" className="ps-h2">
             {p.topicsHeading}
@@ -41,7 +41,7 @@ export function InsightsPage({ locale }: { locale: Locale }) {
           </ul>
         </div>
       </section>
-      <section className="ps-section ps-cta-band">
+      <section data-surface="dark" className="ps-section ps-cta-band">
         <div className="ps-container ps-cta-inner">
           <h2 className="ps-h2">{p.ctaHeading}</h2>
           <Link className="ps-btn ps-btn--signal" href={localeHref(locale, "/contact")}>
@@ -68,7 +68,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
 
   return (
     <PublicShell locale={locale}>
-      <section className="ps-intro ps-intro--form">
+      <section data-surface="dark" className="ps-intro ps-intro--form">
         <div className="ps-container ps-contact-grid">
           <div className="ps-contact-intro">
             <div className="ps-intro-inner">
@@ -98,7 +98,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="ps-section ps-light" aria-labelledby="directory-title">
+      <section data-surface="light" className="ps-section ps-light" aria-labelledby="directory-title">
         <div className="ps-container ps-directory-wrap">
           <h2 id="directory-title" className="ps-h2 ps-directory-title">
             {c.directoryHeading}
@@ -145,7 +145,7 @@ export function CareersPage({ locale }: { locale: Locale }) {
           <ArrowDown />
         </a>
       </PageIntro>
-      <section className="ps-section ps-section--tight-top" aria-label={c.formHeading}>
+      <section data-surface="dark" className="ps-section ps-section--tight-top" aria-label={c.formHeading}>
         <div className="ps-container ps-contact-grid">
           <div className="ps-why">
             <h2 className="ps-h3 ps-why-title">{c.whyHeading}</h2>
@@ -186,7 +186,7 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
       <PageIntro title={p.title}>
         <p className="ps-muted">{p.updated}</p>
       </PageIntro>
-      <section className="ps-section ps-light">
+      <section data-surface="light" className="ps-section ps-light">
         <div className="ps-container">
           <dl className="ps-policy">
             {p.items.map((item) => (

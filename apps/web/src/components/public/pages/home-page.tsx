@@ -102,7 +102,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
   return (
     <PublicShell locale={locale}>
       {/* ---------- Hero ---------- */}
-      <section className="ps-hero" aria-labelledby="hero-title">
+      <section data-surface="dark" className="ps-hero" aria-labelledby="hero-title">
         <div className="ps-hero-media">
           <HeroPicture alt={h.hero.imageAlt} />
           {/* Lights last: the triangle in the building is traced in green, then its reflection. */}
@@ -138,7 +138,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* ---------- Facts (trust strip: real facts only) ---------- */}
-      <section id="facts" className="ps-facts" aria-label={h.facts.label}>
+      <section id="facts" data-surface="dark" className="ps-facts" aria-label={h.facts.label}>
         <ul className="ps-container ps-facts-list">
           {h.facts.items.map((fact) => (
             <li key={fact.value}>
@@ -154,7 +154,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       <SectionRail locale={locale} label={t.a11y.sections} items={rail} />
 
       {/* ---------- 01 About ---------- */}
-      <section id="about" className="ps-section ps-about" aria-labelledby="about-title">
+      <section id="about" data-surface="dark" className="ps-section ps-about" aria-labelledby="about-title">
         <div className="ps-container ps-about-grid">
           <div className="ps-about-copy">
             <SectionHead locale={locale} index={1} total={total} name={h.sections.about} title={h.about.heading} id="about-title" />
@@ -176,7 +176,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* ---------- 02 Services: what you get ---------- */}
-      <section id="services" className="ps-section ps-light" aria-labelledby="services-title">
+      <section id="services" data-surface="light" className="ps-section ps-light" aria-labelledby="services-title">
         <div className="ps-container">
           <SectionHead locale={locale}
             index={2}
@@ -207,7 +207,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* ---------- 03 Divisions: who delivers it ---------- */}
-      <section id="divisions" className="ps-section" aria-labelledby="divisions-title">
+      <section id="divisions" data-surface="dark" className="ps-section" aria-labelledby="divisions-title">
         <div className="ps-container">
           <SectionHead locale={locale}
             index={3}
@@ -236,7 +236,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* ---------- 04 Selected work: SCAR Drone featured ---------- */}
-      <section id="work" className="ps-section ps-work" aria-labelledby="work-title">
+      <section id="work" data-surface="dark" className="ps-section ps-work" aria-labelledby="work-title">
         <div className="ps-container">
           <SectionHead locale={locale} index={4} total={total} name={h.sections.work} title={h.work.heading} lead={h.work.lead} id="work-title" className="ps-shead--split" />
         </div>
@@ -310,7 +310,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* ---------- 05 Team ---------- */}
-      <section id="team" className="ps-section ps-team-section" aria-labelledby="team-title">
+      <section id="team" data-surface="dark" className="ps-section ps-team-section" aria-labelledby="team-title">
         <div className="ps-container">
           <SectionHead locale={locale} index={5} total={total} name={h.sections.team} title={h.team.heading} lead={h.team.lead} id="team-title" className="ps-shead--split" />
           <TeamGrid locale={locale} />
@@ -318,7 +318,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* ---------- 06 Contact ---------- */}
-      <section id="contact" className="ps-section ps-light ps-contact" aria-labelledby="contact-title">
+      <section id="contact" data-surface="light" className="ps-section ps-light ps-contact" aria-labelledby="contact-title">
         <div className="ps-container ps-contact-grid">
           <div className="ps-contact-intro">
             <SectionHead locale={locale} index={6} total={total} name={h.sections.contact} title={h.contact.heading} lead={h.contact.lead} id="contact-title" />

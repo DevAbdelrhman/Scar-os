@@ -41,6 +41,7 @@
   /* Text on light */
   --ps-on-paper: #080b0d;
   --ps-on-paper-2: #4b5258; /* 7.4:1 on paper */
+  --ps-on-paper-3: rgba(8, 11, 13, 0.6); /* about 5.2:1 on paper: the quietest text allowed on light */
 
   /* Lines */
   --ps-line: rgba(245, 245, 245, 0.12);

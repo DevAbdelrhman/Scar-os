@@ -340,13 +340,30 @@
     visibility: hidden;
     transition:
       opacity 0.4s var(--ps-ease),
-      visibility 0s linear 0.4s;
+      visibility 0s linear 0.4s,
+      background-color 0.25s var(--ps-ease),
+      backdrop-filter 0.25s var(--ps-ease);
   }
 
   & .ps-rail.is-visible {
     opacity: 1;
     visibility: visible;
-    transition: opacity 0.4s var(--ps-ease);
+    transition:
+      opacity 0.4s var(--ps-ease),
+      background-color 0.25s var(--ps-ease),
+      backdrop-filter 0.25s var(--ps-ease);
+  }
+
+  /* Over paper (A3): no box at all; quiet ink numbers, the current one in full ink and the marker
+     in deep green (both from the remapped tokens). */
+  & .ps-rail[data-surface="light"] {
+    background-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  & .ps-rail[data-surface="light"] li[data-surface="light"] a:not([aria-current]) {
+    color: var(--ps-on-paper-3);
   }
 
   @media (min-width: 90em) {
@@ -364,7 +381,7 @@
     padding-inline: 0.5rem 1.25rem;
     font-size: 0.75rem;
     color: var(--ps-fg-3);
-    transition: color 0.2s var(--ps-ease);
+    transition: color 0.25s var(--ps-ease);
   }
 
   & .ps-rail-num {
@@ -395,7 +412,9 @@
     color: var(--ps-signal);
     rotate: -90deg;
     opacity: 0;
-    transition: opacity 0.2s var(--ps-ease);
+    transition:
+      opacity 0.2s var(--ps-ease),
+      color 0.25s var(--ps-ease);
   }
 
   &[dir="rtl"] .ps-rail-marker {

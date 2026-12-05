@@ -59,7 +59,7 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
 
   return (
     <PublicShell locale={locale}>
-      <section className="ps-case-hero" aria-labelledby="case-title">
+      <section data-surface="dark" className="ps-case-hero" aria-labelledby="case-title">
         <div className="ps-case-hero-media">
           <AmbientVideo
             className="ps-case-hero-video"
@@ -82,7 +82,7 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
         </div>
       </section>
 
-      <section className="ps-section ps-section--tight-top" aria-label={t.caseStudy.facts}>
+      <section data-surface="dark" className="ps-section ps-section--tight-top" aria-label={t.caseStudy.facts}>
         <div className="ps-container ps-case-intro">
           <p className="ps-case-statement">{c.summary[locale]}</p>
           <aside className="ps-case-facts" aria-label={t.caseStudy.facts}>
@@ -121,7 +121,7 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
 
       <SectionRail locale={locale} label={t.a11y.sections} items={rail} />
 
-      <section id="problem" className="ps-section ps-light" aria-labelledby="problem-title">
+      <section id="problem" data-surface="light" className="ps-section ps-light" aria-labelledby="problem-title">
         <div className="ps-container">
           <SectionHead locale={locale} index={1} total={total} name={s.problem} title={c.problem.heading[locale]} lead={c.problem.lead[locale]} id="problem-title" className="ps-shead--split" />
           <ul className="ps-triad">
@@ -135,7 +135,7 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
         </div>
       </section>
 
-      <section id="solution" className="ps-section" aria-labelledby="solution-title">
+      <section id="solution" data-surface="dark" className="ps-section" aria-labelledby="solution-title">
         <div className="ps-container ps-solution">
           <div>
             <SectionHead locale={locale} index={2} total={total} name={s.solution} title={c.solution.heading[locale]} id="solution-title" />
@@ -154,7 +154,7 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
         </div>
       </section>
 
-      <section id="agents" className="ps-section" aria-labelledby="agents-title">
+      <section id="agents" data-surface="dark" className="ps-section" aria-labelledby="agents-title">
         <div className="ps-container">
           <SectionHead locale={locale} index={3} total={total} name={s.agents} title={c.agents.heading[locale]} lead={c.agents.lead[locale]} id="agents-title" className="ps-shead--split" />
           <ul className="ps-agents">
@@ -175,7 +175,7 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
         </div>
       </section>
 
-      <section id="mission" className="ps-section ps-light" aria-labelledby="mission-title">
+      <section id="mission" data-surface="light" className="ps-section ps-light" aria-labelledby="mission-title">
         <div className="ps-container">
           <SectionHead locale={locale} index={4} total={total} name={s.mission} title={c.mission.heading[locale]} lead={c.mission.lead[locale]} id="mission-title" className="ps-shead--split" />
           <ol className="ps-steps ps-steps--six">
@@ -193,7 +193,7 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
         </div>
       </section>
 
-      <section id="trust" className="ps-section" aria-labelledby="trust-title">
+      <section id="trust" data-surface="dark" className="ps-section" aria-labelledby="trust-title">
         <div className="ps-container">
           <SectionHead locale={locale} index={5} total={total} name={s.trust} title={c.zeroExploit.heading[locale]} lead={c.zeroExploit.lead[locale]} id="trust-title" className="ps-shead--split" />
           <div className="ps-scope">
@@ -217,7 +217,7 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
         </div>
       </section>
 
-      <section id="status" className="ps-section ps-section--tight-top" aria-labelledby="status-title">
+      <section id="status" data-surface="dark" className="ps-section ps-section--tight-top" aria-labelledby="status-title">
         <div className="ps-container ps-split">
           <SectionHead locale={locale} index={6} total={total} name={s.status} title={c.status.heading[locale]} lead={c.status.lead[locale]} id="status-title" />
           <div className="ps-split-body">
@@ -241,14 +241,14 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
         </div>
       </section>
 
-      <section id="team" className="ps-section" aria-labelledby="case-team-title">
+      <section id="team" data-surface="dark" className="ps-section" aria-labelledby="case-team-title">
         <div className="ps-container">
           <SectionHead locale={locale} index={7} total={total} name={s.team} title={t.caseStudy.teamLead} id="case-team-title" />
           <TeamGrid locale={locale} />
         </div>
       </section>
 
-      <section className="ps-section ps-cta-band">
+      <section data-surface="dark" className="ps-section ps-cta-band">
         <div className="ps-container ps-cta-inner">
           <h2 className="ps-h2">{t.caseStudy.closing}</h2>
           <div className="ps-actions">
@@ -276,7 +276,7 @@ function ApiCase({ locale, c }: { locale: Locale; c: ApiCaseStudy }) {
 
   return (
     <PublicShell locale={locale}>
-      <section className="ps-intro">
+      <section data-surface="dark" className="ps-intro">
         <div className="ps-container ps-intro-inner">
           <Link className="ps-back" href={href("/projects")}>
             <ArrowBack />
@@ -286,14 +286,14 @@ function ApiCase({ locale, c }: { locale: Locale; c: ApiCaseStudy }) {
           <p className="ps-lead">{c.summary}</p>
         </div>
       </section>
-      <section className="ps-section ps-section--tight-top">
+      <section data-surface="dark" className="ps-section ps-section--tight-top">
         <div className="ps-container ps-prose">
           {paragraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </div>
       </section>
-      <section className="ps-section ps-cta-band">
+      <section data-surface="dark" className="ps-section ps-cta-band">
         <div className="ps-container ps-cta-inner">
           <h2 className="ps-h2">{t.caseStudy.closing}</h2>
           <Link className="ps-btn ps-btn--signal" href={href("/contact")}>

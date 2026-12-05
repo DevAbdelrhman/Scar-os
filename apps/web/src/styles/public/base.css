@@ -69,7 +69,7 @@ html:has(> body > .public-site) {
     border-radius: 1px;
   }
 
-  & .ps-light :focus-visible {
+  & :is(.ps-light, .ps-header[data-surface="light"], .ps-rail[data-surface="light"] li[data-surface="light"]) :focus-visible {
     outline-color: var(--ps-signal-deep);
   }
 
@@ -148,6 +148,12 @@ html:has(> body > .public-site) {
   & .ps-light {
     background: var(--ps-paper);
     color: var(--ps-on-paper);
+  }
+
+  /* Fixed elements floating over a light section (A3) take the same tokens. The rail decides its
+     box from its middle; each item takes its own surface once the box is gone, so a rail that
+     straddles a dark/light boundary stays readable on both. */
+  & :is(.ps-light, .ps-header[data-surface="light"], .ps-rail[data-surface="light"] li[data-surface="light"]) {
     --ps-fg: var(--ps-on-paper);
     --ps-fg-2: var(--ps-on-paper-2);
     --ps-fg-3: var(--ps-on-paper-2);

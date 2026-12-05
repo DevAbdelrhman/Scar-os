@@ -27,10 +27,10 @@ export function SectionRail({ locale, label, items }: { locale: Locale; label: s
   }, [items]);
 
   return (
-    <nav className={`ps-rail${active ? " is-visible" : ""}`} aria-label={label}>
+    <nav className={`ps-rail${active ? " is-visible" : ""}`} aria-label={label} data-surface-probe>
       <ol>
         {items.map((item, index) => (
-          <li key={item.id}>
+          <li key={item.id} data-surface-probe>
             <a href={`#${item.id}`} aria-current={active === item.id ? "true" : undefined}>
               <span className="ps-rail-num" dir={indexDir(locale)}>
                 {formatNumber(index + 1, locale)}

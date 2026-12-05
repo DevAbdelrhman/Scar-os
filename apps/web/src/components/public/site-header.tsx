@@ -124,7 +124,7 @@ export function SiteHeader({ locale, homeHref, nav, menuNav, cta, labels, menuFo
 
   return (
     <>
-      <header className={`ps-header${scrolled ? " is-scrolled" : ""}`} id="top">
+      <header className={`ps-header${scrolled ? " is-scrolled" : ""}`} id="top" data-surface-probe>
         <div className="ps-header-inner">
           <Link className="ps-header-brand" href={homeHref} aria-label={labels.home} prefetch={false}>
             <Logo label={labels.logo} />

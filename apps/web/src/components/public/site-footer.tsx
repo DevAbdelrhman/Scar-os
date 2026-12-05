@@ -14,7 +14,7 @@ export function SiteFooter({ locale, closing = false }: { locale: Locale; closin
   const year = new Date().getFullYear();
 
   return (
-    <footer className="ps-footer">
+    <footer data-surface="dark" className="ps-footer">
       <div className="ps-container">
         {closing ? (
           <div className="ps-footer-cta">

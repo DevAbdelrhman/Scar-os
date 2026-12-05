@@ -24,7 +24,7 @@ export async function ProjectsPage({ locale }: { locale: Locale }) {
     <PublicShell locale={locale}>
       <PageIntro title={p.title} lead={p.lead} />
 
-      <section className="ps-section ps-section--tight-top" aria-label={t.nav.projects}>
+      <section data-surface="dark" className="ps-section ps-section--tight-top" aria-label={t.nav.projects}>
         <div className="ps-container">
           <ul className="ps-cases">
             {staticCaseStudies.map((c, i) => (

@@ -326,3 +326,34 @@ Phases 1–4 were built together before the first commit, so they share one comm
   - The focus ring on paper is `#167A06` (the existing `.ps-light :focus-visible` rule).
 - Screenshots: `screenshots/06-polish/a2/<page>_{1440,390}.png` (about, divisions, projects, projects_scar-drone, team_omar-khalifa, contact, careers, insights, privacy, ar_divisions, ar_contact, ar_team_omar-khalifa).
 - Known issues: the section rail still draws its dark box over paper; that is fixed in A3.
+
+## A3 · Section rail and header adapt to light sections · 10:12
+- Done:
+  - Every full-width surface declares itself where it is rendered:
+    - `data-surface="dark" | "light"` on every `<section>` (literal, or computed from `light` in `CtaBand`), the divisions overview band, each division block (`i % 2`) and the footer;
+    - new light sections get it the same way.
+  - New client `SurfaceWatch` (mounted in `PublicShell`):
+    - one passive scroll/resize listener, throttled to one frame;
+    - each frame it measures the surfaces once, then gives every `[data-surface-probe]` element the surface under its middle (innermost wins, by vertical range, so the shadow-drawn full-bleed paper counts);
+    - probes are the header, the rail and each rail item.
+  - Rail on light: no box (no background or blur).
+    - Numbers are quiet ink: new token `--ps-on-paper-3`, ink at 60 %, about 5.2:1, instead of the requested ~45 %, which would fail AA for 12 px text.
+    - The current number is full ink; the marker is `#167A06` through the remapped `--ps-signal`.
+  - Rail at a boundary: the rail's middle decides the box, and each item takes its own surface once the box is gone. Without this, a rail straddling dark/light turned ink-on-image and its top numbers disappeared (seen and fixed).
+  - Header over light:
+    - when scrolled, paper glass `rgba(245,245,245,.86)` with ink nav and logo, instead of a grey smoked bar;
+    - the logo chevron and nav marker are deep green; the CTA becomes the ink button used on light sections;
+    - the mobile menu button lines and border follow the tokens.
+  - There is no fixed back-to-top (it's a footer link); the mobile menu is its own ink sheet.
+  - Colours cross-fade over 250 ms (`color`, `fill`, `background-color`, `backdrop-filter`); the existing global reduced-motion rule makes this instant.
+  - Light tokens now live in one selector: `:is(.ps-light, .ps-header[data-surface=light], .ps-rail[data-surface=light] li[data-surface=light])`. The focus ring is deep green in all three.
+- Files: `components/public/surface-watch.tsx` (new); `public-shell.tsx`, `site-header.tsx`, `section-rail.tsx`, `page-parts.tsx`, `site-footer.tsx`; `pages/*.tsx` (data-surface); `styles/public/tokens.css`, `base.css`, `sections.css`, `shell.css`.
+- Checks:
+  - lint and build ✓; smoke tests 38/38 (desktop and mobile).
+  - Probe states logged while scrolling dark → light → dark on Home, About, Divisions and the case study, EN and AR at 1440.
+- Screenshots: `screenshots/06-polish/a3/`
+  - `<page>_light_before.png` / `<page>_light_after.png`: grey rail box and smoked header → no box and paper header;
+  - `<page>_boundary_after.png`: rail straddling a boundary;
+  - pages: home, about, divisions, projects_scar-drone and the `ar_*` versions;
+  - `home_390_light_after.png`: mobile header over paper.
+- Known issues: a rail number sitting exactly on the boundary line takes one surface (the one under its middle).

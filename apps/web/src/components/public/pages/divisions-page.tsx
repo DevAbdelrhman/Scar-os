@@ -28,7 +28,7 @@ export function DivisionsPage({ locale }: { locale: Locale }) {
       <SectionRail locale={locale} label={d.index} items={divisions.map((x) => ({ id: x.slug, name: x.name }))} />
 
       {/* Overview: all eight at a glance before the long blocks (N-6). */}
-      <div className="ps-light ps-jump-band">
+      <div data-surface="light" className="ps-light ps-jump-band">
         <nav className="ps-container ps-jump" aria-label={d.index}>
           <ol>
             {divisions.map((division, i) => (
@@ -50,7 +50,7 @@ export function DivisionsPage({ locale }: { locale: Locale }) {
 
       <div className="ps-container ps-divisions">
         {divisions.map((division, i) => (
-          <article key={division.slug} id={division.slug} className={`ps-division${i % 2 ? " ps-light ps-division--light" : ""}`} aria-labelledby={`${division.slug}-title`}>
+          <article key={division.slug} id={division.slug} data-surface={i % 2 ? "light" : "dark"} className={`ps-division${i % 2 ? " ps-light ps-division--light" : ""}`} aria-labelledby={`${division.slug}-title`}>
             <figure className="ps-division-media">
               <DivisionVisual
                 name={division.name}
