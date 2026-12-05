@@ -110,6 +110,8 @@ export function SiteHeader({ locale, homeHref, nav, menuNav, cta, labels, menuFo
     <Link
       className={className}
       href={switchHref}
+      // Language switch is rarely used: no viewport prefetch of the other-language page (Lighthouse TBT, N-7).
+      prefetch={false}
       hrefLang={otherLocale}
       lang={otherLocale}
       title={labels.switchTo}
@@ -124,7 +126,7 @@ export function SiteHeader({ locale, homeHref, nav, menuNav, cta, labels, menuFo
     <>
       <header className={`ps-header${scrolled ? " is-scrolled" : ""}`} id="top">
         <div className="ps-header-inner">
-          <Link className="ps-header-brand" href={homeHref} aria-label={labels.home}>
+          <Link className="ps-header-brand" href={homeHref} aria-label={labels.home} prefetch={false}>
             <Logo label={labels.logo} />
           </Link>
           <nav className="ps-header-nav" aria-label={labels.primaryNav}>
@@ -173,7 +175,7 @@ export function SiteHeader({ locale, homeHref, nav, menuNav, cta, labels, menuFo
         hidden={!open}
       >
         <div className="ps-menu-bar">
-          <Link className="ps-header-brand" href={homeHref} aria-label={labels.home} onClick={() => close(false)}>
+          <Link className="ps-header-brand" href={homeHref} aria-label={labels.home} prefetch={false} onClick={() => close(false)}>
             <Logo label={labels.logo} />
           </Link>
           <button className="ps-menu-close" type="button" aria-label={labels.closeMenu} onClick={() => close()}>
