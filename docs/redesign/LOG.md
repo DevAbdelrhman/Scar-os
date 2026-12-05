@@ -221,3 +221,11 @@ Phases 1–4 were built together before the first commit, so they share one comm
   - 390 EN and AR: not sticky, normal flow ✓ · no overflow ✓
 - Self-score: 4.5.
 - Known issues: in AR the line can wrap between the two words of an isolated Latin run, e.g. "SCAR | Drone". It is rare and left as is; a no-break space inside runs could overflow on mobile.
+
+## N-6.5 · Contact: 2×2 directory · 03:05 · commit 8215a34
+- Done:
+  - "Who to ask about what" used auto-fill columns, so four people left an orphan row at 1440.
+  - From 64em the title has its own column beside a 2×2 directory, with portraits at 5.5rem. Mobile stays a single list.
+- Files: `pages/simple-pages.tsx`, `styles/public/pages.css`.
+- Checks: lint ✓ · build ✓ · 1440 EN and AR, 390 AR ✓ · no overflow ✓
+- Self-score: 4.5.
