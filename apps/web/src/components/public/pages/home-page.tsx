@@ -186,14 +186,22 @@ export async function HomePage({ locale }: { locale: Locale }) {
             id="services-title"
             className="ps-shead--split"
           />
-          <ul className="ps-services">
-            {divisions.map((d) => (
+          <ol className="ps-services">
+            {divisions.map((d, i) => (
               <li key={d.slug}>
-                <h3 className="ps-services-title">{d.service.title[locale]}</h3>
+                <span className="ps-services-num ps-mono" dir="ltr" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="ps-services-title">
+                  <Link className="ps-services-link" href={`${href("/contact")}?service=${d.slug}#form`}>
+                    {d.service.title[locale]}
+                  </Link>
+                </h3>
                 <p>{d.service.line[locale]}</p>
+                <ArrowForward className="ps-services-arrow" />
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 

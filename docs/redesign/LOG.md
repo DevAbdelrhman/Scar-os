@@ -74,3 +74,10 @@ Phases 1–4 were built together before the first commit, so they share one comm
 - Checks: lint ✓ · build ✓ · /os/login untouched · visual: Home 1440 hover state, Home AR 390, /divisions#media 1440 ✓
 - Self-score: 4.5.
 - Known issues: the 1312 px webp images display at most ~1265 px wide inside the container (not full-bleed), as N-2 requires.
+
+## N-4.3 · Footer signature wordmark · 02:02 · commit 2b8d9e2
+- Done: Every public page's footer ends with a full-width SCAR wordmark. The letters are outlined in a 1 px non-scaling hairline on ink with a 2.5 % fill. The triangle is the only lit element, with a soft glow. The mark's lower edge bleeds into the page bottom. It is `aria-hidden`; `Logo` gained a `decorative` mode. The footer bottom bar and all channels are unchanged.
+- Files: `components/public/logo.tsx`, `components/public/site-footer.tsx`, `styles/public/shell.css`.
+- Checks: lint ✓ · build ✓ · /os/login untouched (`scar-logo.tsx` is not modified) · visual 1440 EN, 390 AR ✓ · no overflow (the footer clips its own bleed).
+- Self-score: 4.5.
+- Known issues: none.
