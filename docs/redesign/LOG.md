@@ -46,3 +46,18 @@ Phases 1–4 were built together before the first commit, so they share one comm
   - Brand icon paths (WhatsApp, GitHub, etc.) were drawn from memory because simple-icons wasn't available offline. They look right in screenshots. LinkedIn uses scar-drone's exact path.
   - Pending (placeholder) channels from scar-drone render inert, as designed there: website, LinkedIn, GitHub, email, Facebook, Instagram, X, TikTok.
   - Case-study API data can't be mocked from the browser any more (server-side fetch). The populated state shows only when the API runs.
+
+## N-4.1 · Home hero: art-directed stills and traced signal (N-1) · 01:56 · commit 7e1e585
+- Done:
+  - `gen/hero-desktop.jpg` is used on landscape and `gen/hero-mobile.jpg` on portrait (`(max-width: 48em), (max-aspect-ratio: 4/5)`). This is done with `<picture>` + `getImageProps`, and two media-scoped `<link rel=preload>`, so only the matching file is fetched.
+  - No colour overlay on the image; only a subtle shade under the text.
+  - The headline is resized (≤ 6.5rem) so it stays in the dark half and clears the triangle at every width checked (1440, 1024, 820 portrait, 390).
+  - On portrait the text starts at 60svh, below the waterline.
+  - Sequence: settle 1.06→1, lines unmask with an 80 ms stagger, lead and CTAs fade in. Then an SVG trace of the triangle's legs (geometry measured on each still) lights last, with its reflection drawing after.
+  - AR mirrors the image layer, and the trace with it. Reduced motion disables everything.
+  - `concrete-building.png` is no longer used as the hero.
+- Files: `components/public/pages/home-page.tsx`, `styles/public/sections.css`, dictionaries (hero alt text describes the new image).
+- Checks: lint ✓ · build ✓ · /os/login untouched (no shared files changed) · visual 1440 EN/AR, 820×1180, 390 EN/AR ✓
+- Screenshots: checked live; included in the next capture.
+- Self-score: 4.5. The hero now has a single focal point and it belongs to SCAR.
+- Known issues: none.

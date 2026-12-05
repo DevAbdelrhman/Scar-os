@@ -2,13 +2,15 @@ import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { scarDrone } from "@/content/case-studies";
 import { fetchCaseStudies } from "@/content/case-studies-api";
+import { divisionImageSrc } from "@/content/division-media";
 import { divisions } from "@/content/divisions";
 import type { Locale } from "@/i18n/config";
 import { fmt, getDictionary, localeHref } from "@/i18n";
 import { pageMetadata } from "@/i18n/metadata";
 import { AmbientVideo } from "../ambient-video";
 import { Channels } from "../channels";
-import { ArrowDown, ArrowExternal, ArrowForward, Triangle } from "../icons";
+import { DivisionIndex } from "../division-index";
+import { ArrowDown, ArrowExternal, ArrowForward } from "../icons";
 import { LeadForm } from "../lead-form";
 import { PublicShell } from "../public-shell";
 import { SectionHead } from "../section-head";
@@ -207,20 +209,19 @@ export async function HomePage({ locale }: { locale: Locale }) {
             id="divisions-title"
             className="ps-shead--split"
           />
-          <ul className="ps-units">
-            {divisions.map((d) => (
-              <li key={d.slug}>
-                <Link className="ps-unit" href={href(`/divisions#${d.slug}`)} aria-label={fmt(h.divisions.open, { name: d.name })}>
-                  <Triangle className="ps-unit-marker" />
-                  <span className="ps-unit-name" lang="en">
-                    {d.name}
-                  </span>
-                  <span className="ps-unit-line">{d.unit[locale]}</span>
-                  <ArrowForward className="ps-unit-arrow" />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <DivisionIndex
+            items={divisions.map((d) => {
+              const src = divisionImageSrc(d);
+              return {
+                slug: d.slug,
+                name: d.name,
+                line: d.unit[locale],
+                href: href(`/divisions#${d.slug}`),
+                label: fmt(h.divisions.open, { name: d.name }),
+                image: src ? { src, alt: d.image.alt[locale] } : null,
+              };
+            })}
+          />
         </div>
       </section>
 

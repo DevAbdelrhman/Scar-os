@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { getStaticCase } from "@/content/case-studies";
+import { divisionImageSrc } from "@/content/division-media";
 import { divisions } from "@/content/divisions";
 import type { Locale } from "@/i18n/config";
 import { fmt, getDictionary, localeHref } from "@/i18n";
 import { pageMetadata } from "@/i18n/metadata";
+import { DivisionVisual } from "../division-index";
 import { ArrowForward } from "../icons";
 import { CtaBand, PageIntro } from "../page-parts";
 import { PublicShell } from "../public-shell";
@@ -27,6 +29,16 @@ export function DivisionsPage({ locale }: { locale: Locale }) {
       <div className="ps-container ps-divisions">
         {divisions.map((division, i) => (
           <article key={division.slug} id={division.slug} className="ps-division" aria-labelledby={`${division.slug}-title`}>
+            <figure className="ps-division-media">
+              <DivisionVisual
+                name={division.name}
+                image={(() => {
+                  const src = divisionImageSrc(division);
+                  return src ? { src, alt: division.image.alt[locale] } : null;
+                })()}
+                sizes="(min-width: 80em) 80rem, 100vw"
+              />
+            </figure>
             <header className="ps-division-head">
               <p className="ps-index">
                 <span className="ps-index-num" dir="ltr">

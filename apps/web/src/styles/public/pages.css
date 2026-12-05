@@ -321,6 +321,29 @@
     scroll-margin-top: var(--ps-header-h);
   }
 
+  & .ps-division-media {
+    position: relative;
+    grid-column: 1 / -1;
+    margin: 0 0 clamp(0.5rem, 2vw, 1.5rem);
+    aspect-ratio: 21 / 9;
+    overflow: hidden;
+    background: var(--ps-ink-2);
+  }
+
+  & .ps-division-media img {
+    object-fit: cover;
+  }
+
+  & .ps-division-media .ps-division-fallback {
+    font-size: var(--ps-size-h3);
+  }
+
+  @media (max-width: 47.99em) {
+    & .ps-division-media {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
   & .ps-division:target {
     border-top-color: var(--ps-signal);
   }

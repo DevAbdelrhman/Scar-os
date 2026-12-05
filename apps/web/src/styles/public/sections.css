@@ -593,6 +593,184 @@
     }
   }
 
+  /* ---------- Division index (Home "Who delivers it", N-4.2) ---------- */
+  & .ps-dindex {
+    display: grid;
+    gap: 2rem;
+  }
+
+  & .ps-unit-thumb {
+    display: none;
+  }
+
+  & .ps-dindex-panel {
+    display: none;
+  }
+
+  @media (min-width: 64em) {
+    & .ps-dindex {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    & .ps-dindex-panel {
+      position: sticky;
+      top: calc(var(--ps-header-h) + 2rem);
+      display: block;
+      aspect-ratio: 4 / 5;
+      max-height: calc(100svh - var(--ps-header-h) - 4rem);
+      width: 100%;
+      overflow: hidden;
+      background: var(--ps-ink-2);
+    }
+
+    & .ps-dindex-frame {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      opacity: 0;
+      transition: opacity 0.6s var(--ps-ease);
+    }
+
+    & .ps-dindex-frame.is-active {
+      opacity: 1;
+    }
+
+    & .ps-dindex-frame img {
+      object-fit: cover;
+      scale: 1.04;
+      transition: scale 1.4s var(--ps-ease-out);
+    }
+
+    & .ps-dindex-frame.is-active img {
+      scale: 1;
+    }
+
+    & .ps-dindex-frame figcaption {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 3rem 1.25rem 1.1rem;
+      font-size: 0.8125rem;
+      color: var(--ps-fg-2);
+      background: linear-gradient(to top, rgba(8, 11, 13, 0.85), rgba(8, 11, 13, 0));
+    }
+
+    /* The active row (hover or keyboard focus) carries the "you are here" triangle. */
+    & .ps-unit.is-active {
+      padding-inline-start: 2rem;
+    }
+
+    & .ps-unit.is-active .ps-unit-marker {
+      opacity: 1;
+    }
+
+    & .ps-unit.is-active .ps-unit-line {
+      color: var(--ps-fg-2);
+    }
+
+    & .ps-unit.is-active .ps-unit-arrow {
+      color: var(--ps-signal);
+    }
+
+    & .ps-dindex .ps-unit {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.35rem 1.5rem;
+      padding-block: 1.35rem;
+    }
+
+    & .ps-dindex .ps-unit-line {
+      grid-column: 1;
+      grid-row: 2;
+      font-size: var(--ps-size-small);
+    }
+
+    & .ps-dindex .ps-unit-arrow {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+
+  @media (max-width: 63.99em) {
+    & .ps-dindex .ps-unit {
+      grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+      gap: 0.35rem 1rem;
+      padding-block: 1.25rem;
+    }
+
+    & .ps-dindex .ps-unit:hover,
+    & .ps-dindex .ps-unit:focus-visible {
+      padding-inline-start: 0;
+    }
+
+    & .ps-dindex .ps-unit-marker {
+      display: none;
+    }
+
+    & .ps-unit-thumb {
+      position: relative;
+      display: block;
+      grid-row: 1 / span 2;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--ps-ink-2);
+    }
+
+    & .ps-unit-thumb img {
+      object-fit: cover;
+    }
+
+    & .ps-dindex .ps-unit-name {
+      grid-column: 2;
+      font-size: 1.375rem;
+    }
+
+    & .ps-dindex .ps-unit-line {
+      grid-column: 2;
+      grid-row: 2;
+      font-size: 0.875rem;
+    }
+
+    & .ps-dindex .ps-unit-arrow {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+    }
+  }
+
+  /* Typographic fallback when a division image is not there yet. */
+  & .ps-division-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background:
+      radial-gradient(60% 60% at 50% 45%, rgba(57, 255, 20, 0.08), transparent 70%),
+      var(--ps-ink-2);
+    border: 1px solid var(--ps-line);
+    font-family: var(--ps-font-latin);
+    font-weight: 600;
+    color: var(--ps-fg-2);
+    text-align: center;
+  }
+
+  & .ps-division-fallback .ps-tri {
+    width: clamp(0.75rem, 2vw, 1.5rem);
+    height: auto;
+    color: var(--ps-signal);
+    filter: drop-shadow(0 0 8px var(--ps-signal-glow));
+  }
+
+  & .ps-unit-thumb .ps-division-fallback {
+    font-size: 0;
+  }
+
   /* ---------- Selected work: featured case ---------- */
   & .ps-work {
     padding-bottom: 0;

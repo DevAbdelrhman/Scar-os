@@ -13,6 +13,11 @@ export type Division = {
   capabilities: Localized<string[]>;
   /** Static case studies this division worked on. */
   work?: string[];
+  /**
+   * Division image (N-1/N-2). By default the file is `public/images/scar/gen/div-<slug>.{jpg,webp,png}`;
+   * `file` overrides that path. A missing file falls back to a typographic panel (see division-media.ts).
+   */
+  image: { file?: string; alt: Localized };
 };
 
 const rawDivisions: Division[] = [
@@ -28,6 +33,7 @@ const rawDivisions: Division[] = [
       en: ["Websites and web apps", "Mobile apps", "E-commerce", "APIs and integrations", "Custom software"],
       ar: ["مواقع وتطبيقات ويب", "تطبيقات الجوال", "التجارة الإلكترونية", "واجهات برمجية وتكاملات", "برمجيات مخصّصة"],
     },
+    image: { alt: { en: "A glass tower seen from below, split by a single vertical green line", ar: "برج زجاجي من الأسفل يقسمه خط أخضر عمودي واحد" } },
   },
   {
     slug: "ai",
@@ -42,6 +48,7 @@ const rawDivisions: Division[] = [
       ar: ["مساعدون بالذكاء الاصطناعي", "وكلاء أذكياء", "روبوتات محادثة", "أتمتة مسارات العمل"],
     },
     work: ["scar-drone"],
+    image: { alt: { en: "A dark concrete hall filled with a web of connected points of light", ar: "قاعة خرسانية مظلمة تملؤها شبكة من نقاط ضوء متصلة" } },
   },
   {
     slug: "cyber",
@@ -56,6 +63,7 @@ const rawDivisions: Division[] = [
       ar: ["اختبار اختراق مصرّح به", "مراجعات أمنية", "المراقبة وكشف التهديدات", "التحقيق في الحوادث"],
     },
     work: ["scar-drone"],
+    image: { file: "/images/scar/server-room.png", alt: { en: "A long server corridor lit between two rows of racks", ar: "ممر خوادم طويل مضاء بين صفّين من الخزائن" } },
   },
   {
     slug: "creative",
@@ -69,6 +77,7 @@ const rawDivisions: Division[] = [
       en: ["Brand identity", "UI/UX design", "Graphic design", "Presentations"],
       ar: ["الهوية البصرية", "تصميم الواجهات وتجربة المستخدم", "التصميم الجرافيكي", "العروض التقديمية"],
     },
+    image: { alt: { en: "A faceted sculpture on a plinth, crossed by one green line", ar: "منحوتة متعددة الأوجه على قاعدة يعبرها خط أخضر واحد" } },
   },
   {
     slug: "marketing",
@@ -82,6 +91,7 @@ const rawDivisions: Division[] = [
       en: ["SEO", "Content strategy", "Social media", "Paid campaigns", "Lead generation"],
       ar: ["تحسين الظهور في محركات البحث", "استراتيجية المحتوى", "وسائل التواصل الاجتماعي", "الحملات المدفوعة", "جذب العملاء المحتملين"],
     },
+    image: { alt: { en: "A city grid seen from above, crossed by two green lines", ar: "شبكة مدينة من الأعلى يعبرها خطّان أخضران" } },
   },
   {
     slug: "media",
@@ -95,6 +105,7 @@ const rawDivisions: Division[] = [
       en: ["Product videos", "Editing", "Motion design", "AI-assisted production"],
       ar: ["فيديوهات المنتجات", "المونتاج", "تصميم الموشن", "الإنتاج بمساعدة الذكاء الاصطناعي"],
     },
+    image: { alt: { en: "Light falling through tall slats into an empty room, one beam green", ar: "ضوء يتسلل عبر شرائح طويلة إلى غرفة فارغة، أحد أشعته أخضر" } },
   },
   {
     slug: "cloud",
@@ -108,6 +119,7 @@ const rawDivisions: Division[] = [
       en: ["Cloud infrastructure", "Deployment and DevOps", "Server management", "IT support"],
       ar: ["البنية السحابية", "النشر وDevOps", "إدارة الخوادم", "الدعم التقني"],
     },
+    image: { alt: { en: "A concrete atrium with crossing staircases, one railing lit green", ar: "بهو خرساني بسلالم متقاطعة، أحد درابزيناته مضاء بالأخضر" } },
   },
   {
     slug: "labs",
@@ -122,6 +134,7 @@ const rawDivisions: Division[] = [
       ar: ["البحث", "النماذج الأولية", "التجارب", "الأدوات الداخلية"],
     },
     work: ["scar-drone"],
+    image: { alt: { en: "A circuit board close-up beside a metal edge, one green LED lit", ar: "لقطة قريبة للوحة إلكترونية بجوار حافة معدنية، يضيء فيها مؤشر أخضر واحد" } },
   },
 ];
 export const divisions: Division[] = isolateArabic(rawDivisions);
