@@ -179,7 +179,9 @@
     justify-items: start;
     gap: 2rem;
     max-width: 34rem;
-    animation: ps-fade 1s var(--ps-ease-out) 0.8s both;
+    /* Lift only, no fade from transparent: the lead is the mobile LCP element, and a fully
+       transparent element is not counted until it becomes visible (LCP was 3.0 s at 390). */
+    animation: ps-lift 0.9s var(--ps-ease-out) 0.35s both;
   }
 
   & .ps-hero-lead {
@@ -1162,6 +1164,15 @@
 @keyframes ps-rise {
   from {
     transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes ps-lift {
+  from {
+    transform: translateY(0.75rem);
   }
   to {
     transform: none;
