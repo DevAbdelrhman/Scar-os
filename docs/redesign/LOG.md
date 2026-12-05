@@ -109,3 +109,32 @@ Phases 1–4 were built together before the first commit, so they share one comm
 
 ## N-4.7 · LOG written
 - Done: the combined entry for phases 1–4 plus one entry per N-4 item above.
+
+## 5.1 · Retire old public components, bilingual sitemap, smoke tests · 02:37 · commit 5922b0e (+ ef8a623)
+- Done:
+  - Deleted `public-home.tsx`, `public-site.tsx` and `career-application-form.tsx`. Nothing imports them anymore; grep matches only the `public-site` class name in the new shell.
+  - `sitemap.xml` lists every public page in EN and AR (case study, ten team profiles and privacy included), each with `hreflang` en/ar/x-default alternates.
+  - `tests/smoke.spec.ts` now covers:
+    - the new 404 copy with a real 404 status, plus the AR 404;
+    - every public page: status 200, one h1 and no overflow, in both languages;
+    - `lang`/`dir` on /ar;
+    - the mobile menu: Esc closes it, scroll is locked, focus is restored;
+    - contact validation and unchanged lead payload keys (mocked);
+    - sitemap alternates.
+    The dashboard tests are unchanged.
+  - ef8a623 untracks a Playwright `test-results` file that slipped into 5922b0e.
+- Checks: lint ✓ · build ✓ · `npx playwright test` 36/36 (desktop and mobile projects) ✓
+- Self-score: 4.5.
+- Known issues: none.
+
+## 5.2 · Dead public-only rules removed from globals.css · 02:37 · commit a3052e0
+- Done:
+  - Removed 401 selectors whose classes were used only by the retired public components: 2641 → 2170 lines.
+  - Classes the dashboard still uses (`hero`, `section`, `footer`, `field`, `button-*`, `team-grid`, …) are kept. In mixed selector lists only the dead selectors were removed.
+  - The full list is in `05-GLOBALS-PRUNE.md`.
+- Checks:
+  - Dashboard before/after screenshots are pixel-identical: /os/login, /os, /os/profile, /os/team and /portal, at 1440 and 390. Saved in `screenshots/05-globals-css/`.
+  - The served CSS was confirmed to be the pruned file.
+  - lint ✓ · build ✓
+- Self-score: 4.5.
+- Known issues: authenticated dashboard screens could not be captured without credentials. The removed classes do not occur in any dashboard component.

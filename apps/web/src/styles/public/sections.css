@@ -146,11 +146,14 @@
   /* Sized so the headline stays inside the dark half and never reaches the triangle. */
   & .ps-hero-title {
     font-size: clamp(2.75rem, 1.4rem + 4.6vw, 6.5rem);
-    max-width: 11ch;
+    /* In em, not ch: "ch" is the width of "0", which differs between Sora and its fallback, so
+       the title wrapped differently before the font arrived (CLS 0.115). 8.3em = the old 11ch in Sora. */
+    max-width: 8.3em;
   }
 
   &[lang="ar"] .ps-hero-title {
     font-size: clamp(2.5rem, 1.3rem + 4vw, 5.5rem);
+    max-width: 7.75em; /* the old 11ch in Alexandria */
   }
 
   & .ps-hero-line {

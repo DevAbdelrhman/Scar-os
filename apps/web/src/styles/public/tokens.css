@@ -1,5 +1,30 @@
 /* SCAR public site — design tokens ("Monolith & Signal", 03-DECISIONS.md).
    Declared on .public-site (never :root) so the dashboard's tokens are untouched. */
+
+/* Metric-matched fallback for Sora (Phase 5.3): while the web font loads, Arial is scaled to Sora's
+   widths and vertical metrics so the swap does not reflow the hero and the nav (cold-load CLS was
+   0.107 on Home at 1440). Measured in the browser: Sora/Arial width ratio 1.136-1.145 at 400-500,
+   1.067 at 600 against Arial Bold. Ascent 970 / descent 290 per 1000. Only the public stack uses it. */
+@font-face {
+  font-family: "Sora Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  font-weight: 100 549;
+  size-adjust: 114%;
+  ascent-override: 85.1%;
+  descent-override: 25.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Sora Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 550 900;
+  size-adjust: 106.7%;
+  ascent-override: 90.9%;
+  descent-override: 27.2%;
+  line-gap-override: 0%;
+}
+
 .public-site {
   /* Surfaces */
   --ps-ink: #080b0d;
@@ -28,7 +53,7 @@
   --ps-signal-glow: rgba(57, 255, 20, 0.28);
 
   /* Type */
-  --ps-font-latin: "Sora Variable", "Avenir Next", Arial, sans-serif;
+  --ps-font-latin: "Sora Variable", "Sora Fallback", Arial, sans-serif;
   --ps-font-arabic: var(--font-alexandria), "Segoe UI", Tahoma, sans-serif;
   --ps-font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
   --ps-font: var(--ps-font-latin);

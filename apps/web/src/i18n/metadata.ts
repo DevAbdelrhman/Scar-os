@@ -3,7 +3,11 @@ import { type Locale, ogLocale } from "./config";
 import { localeHref } from "./href";
 import { getDictionary } from "./index";
 
-const OG_IMAGE = { url: "/images/scar/concrete-building.png", width: 1264, height: 848 };
+// Branded 1200×630 share cards (hero image + logo + tagline), one per language.
+const OG_IMAGE: Record<Locale, { url: string; width: number; height: number; alt: string }> = {
+  en: { url: "/images/scar/og-en.jpg", width: 1200, height: 630, alt: "SCAR GROUP — Technology. Creativity. Intelligence." },
+  ar: { url: "/images/scar/og-ar.jpg", width: 1200, height: 630, alt: "SCAR GROUP — تكنولوجيا. إبداع. ذكاء." },
+};
 
 /** Per-page metadata in the page's language, with canonical + hreflang alternates for both languages. */
 export function pageMetadata({
@@ -24,7 +28,7 @@ export function pageMetadata({
   const t = getDictionary(locale);
   const fullTitle = title ? `${title} — ${t.meta.siteName}` : t.meta.defaultTitle;
   const url = localeHref(locale, path);
-  const ogImage = image ?? OG_IMAGE;
+  const ogImage = image ?? OG_IMAGE[locale];
   return {
     title: title ? title : { absolute: t.meta.defaultTitle },
     description,
