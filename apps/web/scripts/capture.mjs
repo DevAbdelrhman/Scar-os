@@ -41,17 +41,25 @@ const browser = await chromium.launch();
 
 async function settle(page) {
   await page.waitForLoadState("networkidle").catch(() => {});
-  // Scroll through the page so lazy next/image content loads before the full-page shot.
+  // Wait for the public scroll-reveal script (N-4.5) so it is armed before we scroll.
+  await page.waitForFunction(() => !document.querySelector(".public-site") || document.querySelector(".public-site").dataset.reveal === "on" || matchMedia("(prefers-reduced-motion: reduce)").matches, null, { timeout: 8000 }).catch(() => {});
+  // Load every lazy next/image now (N-4.6): switch them to eager, then scroll through the page so
+  // reveals fire, and wait until every image has decoded before the full-page shot.
   await page.evaluate(async () => {
-    const step = window.innerHeight * 0.8;
+    document.querySelectorAll("img[loading='lazy']").forEach((img) => { img.loading = "eager"; });
+    const step = window.innerHeight * 0.7;
     for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
       window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 120));
+      await new Promise((r) => setTimeout(r, 160));
     }
+    await Promise.all(
+      [...document.images].map((img) => (img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; setTimeout(r, 8000); }))),
+    );
+    document.querySelectorAll(".ps-reveal").forEach((el) => el.classList.add("is-in"));
     window.scrollTo(0, 0);
   });
   await page.waitForLoadState("networkidle").catch(() => {});
-  await page.waitForTimeout(900);
+  await page.waitForTimeout(1200);
 }
 
 async function inspect(page) {
