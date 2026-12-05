@@ -47,96 +47,95 @@ export function TeamMemberPage({ locale, slug }: { locale: Locale; slug: string 
           <figure className="ps-profile-photo">
             <Image src={member.photo} alt={member.name[locale]} fill preload sizes="(min-width: 64em) 36vw, 100vw" />
           </figure>
-          <div className="ps-profile-head">
-            <Link className="ps-back" href={`${href("/about")}#team`}>
-              <ArrowBack />
-              {t.teamPage.all}
-            </Link>
-            <p className="ps-index">
-              <span className="ps-index-num" dir="ltr">
-                {String(index + 1).padStart(2, "0")} / {String(team.length).padStart(2, "0")}
-              </span>
-            </p>
-            <h1 id="member-name" className="ps-h1 ps-profile-name">
-              {member.name[locale]}
-            </h1>
-            <p className="ps-profile-role">{member.role[locale]}</p>
-            <p className="ps-lead">{member.tagline[locale]}</p>
-            {member.contactFor ? (
-              <p className="ps-profile-ask">
-                <span className="ps-muted">{t.teamPage.askAbout}</span> {member.contactFor[locale]}
+          <div className="ps-profile-main">
+            <div className="ps-profile-head">
+              <Link className="ps-back" href={`${href("/about")}#team`}>
+                <ArrowBack />
+                {t.teamPage.all}
+              </Link>
+              <p className="ps-index">
+                <span className="ps-index-num" dir="ltr">
+                  {String(index + 1).padStart(2, "0")} / {String(team.length).padStart(2, "0")}
+                </span>
               </p>
-            ) : null}
-          </div>
-        </div>
-      </section>
-
-      <section className="ps-section ps-section--tight-top">
-        <div className="ps-container ps-profile-body">
-          <div className="ps-profile-block">
-            <h2 className="ps-profile-label">{s.focus}</h2>
-            <ul className="ps-chips">
-              {member.focus.map((f) => (
-                <li key={f.en}>{f[locale]}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="ps-profile-block">
-            <h2 className="ps-profile-label">{s.background}</h2>
-            <p className="ps-profile-text">{member.background[locale]}</p>
-          </div>
-          <div className="ps-profile-block">
-            <h2 className="ps-profile-label">{s.role}</h2>
-            <p className="ps-profile-text">{member.contribution[locale]}</p>
-          </div>
-          {member.toolkit.length ? (
-            <div className="ps-profile-block">
-              <h2 className="ps-profile-label">{s.toolkit}</h2>
-              <ul className="ps-chips ps-chips--mono" lang="en" dir="ltr">
-                {member.toolkit.map((tool) => (
-                  <li key={tool}>{tool}</li>
-                ))}
-              </ul>
+              <h1 id="member-name" className="ps-h1 ps-profile-name">
+                {member.name[locale]}
+              </h1>
+              <p className="ps-profile-role">{member.role[locale]}</p>
+              <p className="ps-lead">{member.tagline[locale]}</p>
+              {member.contactFor ? (
+                <p className="ps-profile-ask">
+                  <span className="ps-muted">{t.teamPage.askAbout}</span> {member.contactFor[locale]}
+                </p>
+              ) : null}
             </div>
-          ) : null}
-          {member.highlights.length ? (
-            <div className="ps-profile-block">
-              <h2 className="ps-profile-label">{s.highlights}</h2>
-              <ul className="ps-highlights">
-                {member.highlights.map((h) => (
-                  <li key={h.title.en}>
-                    <h3 className="ps-highlight-title" lang="en">
-                      {h.title[locale]}
-                    </h3>
-                    <p>{h.description[locale]}</p>
-                    {h.url ? (
-                      <a className="ps-link" href={h.url} target="_blank" rel="noopener noreferrer">
-                        {t.teamPage.visit}
-                        <ArrowExternal />
-                        <span className="ps-sr-only"> ({t.a11y.newTab})</span>
-                      </a>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
+            <div className="ps-profile-body">
+              <div className="ps-profile-block">
+                <h2 className="ps-profile-label">{s.focus}</h2>
+                <ul className="ps-chips">
+                  {member.focus.map((f) => (
+                    <li key={f.en}>{f[locale]}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="ps-profile-block">
+                <h2 className="ps-profile-label">{s.background}</h2>
+                <p className="ps-profile-text">{member.background[locale]}</p>
+              </div>
+              <div className="ps-profile-block">
+                <h2 className="ps-profile-label">{s.role}</h2>
+                <p className="ps-profile-text">{member.contribution[locale]}</p>
+              </div>
+              {member.toolkit.length ? (
+                <div className="ps-profile-block">
+                  <h2 className="ps-profile-label">{s.toolkit}</h2>
+                  <ul className="ps-chips ps-chips--mono" lang="en" dir="ltr">
+                    {member.toolkit.map((tool) => (
+                      <li key={tool}>{tool}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {member.highlights.length ? (
+                <div className="ps-profile-block">
+                  <h2 className="ps-profile-label">{s.highlights}</h2>
+                  <ul className="ps-highlights">
+                    {member.highlights.map((h) => (
+                      <li key={h.title.en}>
+                        <h3 className="ps-highlight-title" lang="en">
+                          {h.title[locale]}
+                        </h3>
+                        <p>{h.description[locale]}</p>
+                        {h.url ? (
+                          <a className="ps-link" href={h.url} target="_blank" rel="noopener noreferrer">
+                            {t.teamPage.visit}
+                            <ArrowExternal />
+                            <span className="ps-sr-only"> ({t.a11y.newTab})</span>
+                          </a>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {links.length ? (
+                <div className="ps-profile-block">
+                  <h2 className="ps-profile-label">{s.links}</h2>
+                  <ul className="ps-profile-links" aria-label={fmt(t.teamPage.linksLabel, { name: member.name[locale] })}>
+                    {links.map((link) => (
+                      <li key={link.href}>
+                        <a href={link.href} {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                          <PlatformIcon id={link.id} />
+                          <span>{link.label}</span>
+                          {link.external ? <ArrowExternal className="ps-channel-ext" /> : null}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </div>
-          ) : null}
-          {links.length ? (
-            <div className="ps-profile-block">
-              <h2 className="ps-profile-label">{s.links}</h2>
-              <ul className="ps-profile-links" aria-label={fmt(t.teamPage.linksLabel, { name: member.name[locale] })}>
-                {links.map((link) => (
-                  <li key={link.href}>
-                    <a href={link.href} {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                      <PlatformIcon id={link.id} />
-                      <span>{link.label}</span>
-                      {link.external ? <ArrowExternal className="ps-channel-ext" /> : null}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+          </div>
         </div>
       </section>
 

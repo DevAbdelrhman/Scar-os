@@ -1021,9 +1021,28 @@
     max-width: 32rem;
   }
 
+  /* One layout for the whole profile (N-6): on desktop the portrait stays in view (sticky) while
+     the head and the detail blocks scroll beside it, so the column under the photo is never empty. */
+  & .ps-profile-main {
+    display: grid;
+    align-content: start;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
   @media (min-width: 64em) {
     & .ps-profile-grid {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+    }
+
+    & .ps-profile-photo {
+      position: sticky;
+      top: calc(var(--ps-header-h) + 2rem);
+    }
+
+    & .ps-profile-head {
+      align-content: start;
+      padding-top: clamp(1rem, 3vw, 3rem);
     }
   }
 
@@ -1051,10 +1070,10 @@
     font-size: 1.125rem;
   }
 
-  @media (min-width: 64em) {
+  @media (min-width: 80em) {
     & .ps-profile-block {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-      column-gap: 4rem;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+      column-gap: 2.5rem;
     }
   }
 
@@ -1075,6 +1094,11 @@
     font-family: var(--ps-font-mono);
     font-size: 0.8125rem;
     color: var(--ps-fg-2);
+  }
+
+  /* Tool names stay in LTR order, but the row starts on the right in Arabic, next to its label. */
+  &[dir="rtl"] .ps-chips--mono {
+    justify-content: flex-end;
   }
 
   & .ps-highlights {
