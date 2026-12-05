@@ -99,7 +99,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
       </section>
 
       <section className="ps-section ps-light" aria-labelledby="directory-title">
-        <div className="ps-container">
+        <div className="ps-container ps-directory-wrap">
           <h2 id="directory-title" className="ps-h2 ps-directory-title">
             {c.directoryHeading}
           </h2>
@@ -108,7 +108,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
               <li key={m.slug}>
                 <Link className="ps-directory-item" href={href(`/team/${m.slug}`)}>
                   <span className="ps-directory-photo">
-                    <Image src={m.photo} alt="" fill sizes="4rem" />
+                    <Image src={m.photo} alt="" fill sizes="5.5rem" />
                   </span>
                   <span className="ps-directory-text">
                     <span className="ps-directory-topic">{m.contactFor?.[locale]}</span>
