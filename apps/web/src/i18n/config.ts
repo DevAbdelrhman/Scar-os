@@ -22,13 +22,17 @@ export function pick<T>(value: Localized<T>, locale: Locale): T {
  * algorithm, neutral characters such as "+" and "°" can land on the wrong side. Each Latin/number run
  * is wrapped in invisible Unicode isolates (LRI … PDI) so it renders as one left-to-right unit.
  * The visible text is unchanged; "{placeholder}" tokens are left alone.
+ * A standalone "و" (and) written straight onto a Latin word ("وGPS") sits against the Latin glyphs
+ * and reads as part of them ("DevOpsg"), so it gets a no-break space: "و GPS" (B1).
  */
+const AND_BEFORE_LATIN = /(^|[\s(«"،:])و(?=[A-Za-z0-9])/gu;
+
 const LATIN_RUN = /(?<![{A-Za-z\d])[A-Za-z0-9](?:[A-Za-z0-9+#.°/&'-]*[A-Za-z0-9+#°])?(?: [A-Za-z0-9](?:[A-Za-z0-9+#.°/&'-]*[A-Za-z0-9+#°])?)*/gu;
 
 export function isolateLatin(text: string): string {
   // URLs, emails and paths must stay byte-exact: isolates inside an href break the link.
   if (/^(https?:|mailto:|tel:|\/|#)/.test(text) || /^[^\s@]+@[^\s@]+$/.test(text)) return text;
-  return text.replace(LATIN_RUN, (run) => `⁦${run}⁩`);
+  return text.replace(AND_BEFORE_LATIN, "$1و\u00a0").replace(LATIN_RUN, (run) => `⁦${run}⁩`);
 }
 
 /** Deep-walks content and isolates Latin runs in every `ar` value (string or string[]). */

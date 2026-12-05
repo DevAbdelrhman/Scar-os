@@ -357,3 +357,21 @@ Phases 1–4 were built together before the first commit, so they share one comm
   - pages: home, about, divisions, projects_scar-drone and the `ar_*` versions;
   - `home_390_light_after.png`: mobile header over paper.
 - Known issues: a rail number sitting exactly on the boundary line takes one surface (the one under its middle).
+
+## B1 (N-8.1) · Arabic "و" glued to Latin words · 10:17
+- Done:
+  - `content/divisions.ts`: "السحابة وDevOps" → "DevOps والسحابة" (service title on Home "What you get", the divisions overview tile and the block), and "النشر وDevOps" → "DevOps والنشر" (Cloud capabilities).
+  - The search for every other `و` glued to a Latin word found:
+    - `وGPS` and `وBluetooth` ×2 in the case study;
+    - `وC++` ×3 and `وn8n` in team bios;
+    - eight `وAI`/`وCyber`/… in the AR `/divisions` meta description.
+  - General fix in `isolateLatin()`: a standalone `و` directly before a Latin run gets a no-break space (`و GPS`, `و C++`). It no longer touches the Latin glyphs, and the line can't break between them. It applies to all current and future content.
+  - The meta description was given the same `\u00a0`.
+  - "بـGPS" (tatweel) was left as it is, which is standard Arabic usage.
+  - Verified with DOM ranges, not by reading screenshots:
+    - `/ar/divisions`: "DevOps" sits right of "والسحابة";
+    - Omar's tagline: `و` sits right of `C++`, and C, +, + run left to right.
+- Files: `src/content/divisions.ts`, `src/i18n/config.ts`, `src/i18n/dictionaries/ar.ts`.
+- Checks: lint ✓, build ✓; the URL bidi test from A0 still applies (URLs return early, before this rule).
+- Screenshots: `screenshots/06-polish/b1/` (jump-cloud, cloud-caps, home-service-cloud, case-stack, omar-tagline, mostafa-body).
+- Known issues: none.

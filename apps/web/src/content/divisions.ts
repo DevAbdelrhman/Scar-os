@@ -111,13 +111,13 @@ const rawDivisions: Division[] = [
     slug: "cloud",
     name: "SCAR Cloud",
     service: {
-      title: { en: "Cloud and DevOps", ar: "السحابة وDevOps" },
+      title: { en: "Cloud and DevOps", ar: "DevOps والسحابة" },
       line: { en: "Infrastructure, deployment, server management and IT.", ar: "بنية تحتية ونشر وإدارة خوادم ودعم تقني." },
     },
     unit: { en: "Engineers who keep infrastructure secure, deployed and running.", ar: "مهندسون يُبقون البنية التحتية آمنة ومنشورة وتعمل دون توقف." },
     capabilities: {
       en: ["Cloud infrastructure", "Deployment and DevOps", "Server management", "IT support"],
-      ar: ["البنية السحابية", "النشر وDevOps", "إدارة الخوادم", "الدعم التقني"],
+      ar: ["البنية السحابية", "DevOps والنشر", "إدارة الخوادم", "الدعم التقني"],
     },
     image: { alt: { en: "A concrete atrium with crossing staircases, one railing lit green", ar: "بهو خرساني بسلالم متقاطعة، أحد درابزيناته مضاء بالأخضر" } },
   },

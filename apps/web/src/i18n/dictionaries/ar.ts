@@ -9,7 +9,7 @@ export const ar: Dictionary = {
     defaultDescription:
       "تبني SCAR GROUP التكنولوجيا والمنتجات الرقمية والعلامات الإبداعية وحلول الذكاء الاصطناعي والأنظمة السحابية الآمنة للمؤسسات الطموحة، من أسيوط، مصر.",
     about: { title: "من نحن", description: "تعرّفوا على SCAR GROUP: مجموعة تقنية من أسيوط، مصر. ثمانية تخصصات وعشرة متخصصين وفريق واحد." },
-    divisions: { title: "الأقسام", description: "أقسام SCAR الثمانية: Digital وAI وCyber وCreative وMarketing وMedia وCloud وLabs، وما يقدّمه كل قسم ومَن يقدّمه." },
+    divisions: { title: "الأقسام", description: "أقسام SCAR الثمانية: Digital و\u00a0AI و\u00a0Cyber و\u00a0Creative و\u00a0Marketing و\u00a0Media و\u00a0Cloud و\u00a0Labs، وما يقدّمه كل قسم ومَن يقدّمه." },
     projects: { title: "المشاريع", description: "دراسات حالة من SCAR GROUP، أولها SCAR Drone: تقييم أمني للشبكات اللاسلكية بمساعدة الدرون والوكلاء البرمجيين." },
     insights: { title: "مقالات", description: "ما ستنشره SCAR GROUP: ملاحظات ميدانية من SCAR Drone، والهندسة، والممارسة الأمنية." },
     contact: { title: "تواصل معنا", description: "ابدأوا مشروعكم مع SCAR GROUP. راسلوا الفريق أو اتصلوا بنا أو تواصلوا عبر واتساب، من أسيوط، مصر." },
