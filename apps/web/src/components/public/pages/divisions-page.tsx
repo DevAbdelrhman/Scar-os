@@ -37,6 +37,7 @@ export function DivisionsPage({ locale }: { locale: Locale }) {
                   return src ? { src, alt: division.image.alt[locale] } : null;
                 })()}
                 sizes="(min-width: 80em) 80rem, 100vw"
+                eager={i === 0}
               />
             </figure>
             <header className="ps-division-head">

@@ -657,12 +657,21 @@
     gap: 2rem;
   }
 
+  /* position: relative even while hidden: the fill images inside need a positioned parent. */
   & .ps-unit-thumb {
+    position: relative;
     display: none;
   }
 
   & .ps-dindex-panel {
+    position: relative;
     display: none;
+  }
+
+  & .ps-dindex-frame {
+    position: absolute;
+    inset: 0;
+    margin: 0;
   }
 
   @media (min-width: 64em) {

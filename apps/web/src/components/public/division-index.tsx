@@ -15,8 +15,19 @@ export type DivisionIndexItem = {
 };
 
 /** Image for a division, or the typographic fallback panel when the file is not there yet. */
-export function DivisionVisual({ name, image, sizes }: { name: string; image: DivisionIndexItem["image"]; sizes: string }) {
-  if (image) return <Image src={image.src} alt={image.alt} fill sizes={sizes} />;
+export function DivisionVisual({
+  name,
+  image,
+  sizes,
+  eager = false,
+}: {
+  name: string;
+  image: DivisionIndexItem["image"];
+  sizes: string;
+  /** Load immediately: for an image that can be the page's largest paint. */
+  eager?: boolean;
+}) {
+  if (image) return <Image src={image.src} alt={image.alt} fill sizes={sizes} loading={eager ? "eager" : undefined} />;
   return (
     <span className="ps-division-fallback" aria-hidden="true">
       <Triangle />
