@@ -170,6 +170,11 @@ export const ar: Dictionary = {
       link: "تعرّفوا على الأقسام",
     },
     story: {
+      photos: [
+        { src: "/images/journey/hackathon-01.webp", alt: "فريق SCAR في TechHackathon" },
+        { src: "/images/journey/faculty-02.webp", alt: "فريق SCAR يحتفل معًا" },
+        { src: "/images/journey/hackathon-02.webp", alt: "فريق SCAR في جامعة أسيوط" },
+      ],
       heading: "من فكرة إلى فريق.",
       steps: [
         { tag: "الفكرة", line: "أسّس عبدالرحمن الشناوي SCAR وقاده من الفكرة الأولى إلى بناء الفريق وتحديد رؤيته." },

@@ -69,6 +69,13 @@ export function AboutPage({ locale }: { locale: Locale }) {
               );
             })}
           </ol>
+          <ul className="ps-journey" aria-label={a.sections.story}>
+            {a.story.photos.map((photo) => (
+              <li key={photo.src}>
+                <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 64em) 30vw, 80vw" />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

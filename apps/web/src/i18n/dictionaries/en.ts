@@ -169,6 +169,11 @@ export const en = {
       link: "Meet the divisions",
     },
     story: {
+      photos: [
+        { src: "/images/journey/hackathon-01.webp", alt: "The SCAR team at TechHackathon" },
+        { src: "/images/journey/faculty-02.webp", alt: "The SCAR team celebrating together" },
+        { src: "/images/journey/hackathon-02.webp", alt: "The SCAR team at Assiut University" },
+      ],
       heading: "From an idea to a team.",
       steps: [
         { tag: "The idea", line: "Abdelrhman Elshnawy founded SCAR and led it from the initial idea to building the team and defining its vision." },

@@ -12,6 +12,7 @@ const TARGETS = [
   ".ps-team > li",
   ".ps-facts-list > li",
   ".ps-timeline > li",
+  ".ps-journey > li",
   ".ps-steps > li",
   ".ps-triad > li",
   ".ps-stack > li",

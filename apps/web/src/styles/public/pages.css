@@ -207,6 +207,60 @@
     }
   }
 
+  /* Journey strip under the story timeline: three real photos, the middle one dropped a step
+     so the row reads as a sequence rather than a gallery grid (N-6). */
+  & .ps-journey {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(1rem, 2vw, 1.5rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  & .ps-journey li {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--ps-ink-2);
+  }
+
+  & .ps-journey li:nth-child(2) {
+    margin-top: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  & .ps-journey img {
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+    transition: filter 0.6s var(--ps-ease-out);
+  }
+
+  & .ps-journey li:hover img {
+    filter: grayscale(0.2);
+  }
+
+  @media (max-width: 47.99em) {
+    & .ps-journey {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 80%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      margin-inline: calc(var(--ps-gutter, 1.25rem) * -1);
+      padding-inline: var(--ps-gutter, 1.25rem);
+      scroll-padding-inline: var(--ps-gutter, 1.25rem);
+    }
+
+    & .ps-journey li {
+      scroll-snap-align: start;
+    }
+
+    & .ps-journey li:nth-child(2) {
+      margin-top: 0;
+    }
+  }
+
   /* ---------- Numbered steps (light sections) ---------- */
   & .ps-steps {
     display: grid;
