@@ -58,7 +58,7 @@ Reviewed live /about and /projects/scar-drone: consistent with Home, strong. glo
 3. Write `docs/redesign/99-REPORT-FINAL.md` for the **owner (non-technical reader first)**: a short "what changed" summary per page with before/after screenshot pairs (00-before vs 99-final), Lighthouse table, what still needs the owner (content approvals, real case studies, the inert placeholder social links, API needed for forms), the dashboard follow-ups (DASHBOARD-BUGS.md + the globals.css prune list), and **how to review**: `git log --oneline 6fe424d..HEAD`, run `npm run dev`, URLs to open. Do **not** push or open a PR — the owner will do that after review.
 4. Commit, then print `Night run complete: docs/redesign/99-REPORT-FINAL.md` and stop.
 
-## N-8 · OPEN · Morning polish list (for the next session; the night run is complete)
+## N-8 · DONE — 042fafe (1), 8e5ff4b (2), c38cf7c (3), f707160 (4) · Morning polish list (for the next session; the night run is complete)
 Full-page review of `99-final` Home AR 1440 + EN 390 — the storytelling flow works and Arabic is excellent. Small items:
 1. **Arabic bidi bug:** "السحابة وDevOps" renders as "DevOpsg السحابة" (the "و" joins the Latin run). Rewrite as "DevOps والسحابة" or "السحابة و DevOps" with an RLM, everywhere it appears (services + divisions, Home + /divisions).
 2. **Footer wordmark glow:** the lit triangle at the very bottom is the brightest green on the page; reduce its glow/size by ~40% so the hero triangle stays the strongest green moment.

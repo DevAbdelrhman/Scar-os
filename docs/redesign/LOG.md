@@ -432,3 +432,17 @@ Phases 1–4 were built together before the first commit, so they share one comm
 - Checks: lint and build ✓.
 - Screenshots: `screenshots/06-polish/b4/skip_tab_{390,1440}.png` and `skip_top.png` (crop of the night-run artefact).
 - Known issues: none.
+
+## Polish · Final capture `06-polish` · 10:55
+- `node scripts/capture.mjs 06-polish`: every public page, EN/AR × 1440/390, plus the menu, form states and keyboard focus.
+  - No horizontal overflow; no console errors on any page except the dev-only 404 messages already known from the night run.
+- `/os/login` is pixel-identical to `00-before` at 1440 and 390.
+  - The first 1440 capture caught the Next.js dev indicator showing "Compiling…" in the corner, because the dev server was recompiling after the production builds. It was re-captured once compiled (identical); the artefact is kept as `os-login_1440_dev-compiling.png`.
+- `globals.css` is byte-identical to `6fe424d`. No dashboard, API, infra or package files were touched, and nothing was pushed.
+- The skip link no longer appears in `home_en_390.png` (B4).
+- Commits:
+  - A0 c8a512e · A1 09aa315 · A2 8d20ddc · A3 3c68d5b
+  - B1 042fafe · B2 8e5ff4b · B3 c38cf7c · B4 f707160
+- Open for the director:
+  - `/ar` Lighthouse Performance median 86 (82–88). Next lever: preloading Alexandria, which also costs English pages (see B3).
+  - The rail's light numbers use ink at 60 % rather than 45 %, to keep AA at 12 px (see A3).
