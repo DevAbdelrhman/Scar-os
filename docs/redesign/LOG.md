@@ -375,3 +375,14 @@ Phases 1–4 were built together before the first commit, so they share one comm
 - Checks: lint ✓, build ✓; the URL bidi test from A0 still applies (URLs return early, before this rule).
 - Screenshots: `screenshots/06-polish/b1/` (jump-cloud, cloud-caps, home-service-cloud, case-stack, omar-tagline, mostafa-body).
 - Known issues: none.
+
+## B2 (N-8.2) · Footer wordmark glow −40 % · 10:19
+- Done:
+  - The lit triangle in the footer wordmark is about 40 % quieter:
+    - path `opacity: 0.6`;
+    - glow changed from `drop-shadow(0 0 1.2vw α .45)` to `drop-shadow(0 0 0.7vw α .27)`.
+  - The hero triangle is now clearly the strongest green on the page; the footer chevron reads as an echo of it.
+- Files: `styles/public/shell.css`.
+- Checks: lint and build ✓.
+- Screenshots: `screenshots/06-polish/b2/footer-mark_{1440,390}_{before,after}.png`, plus `cmp_{1440,390}.png` (before on top, after below).
+- Known issues: none.

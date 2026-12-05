@@ -380,8 +380,10 @@
     vector-effect: non-scaling-stroke;
   }
 
+  /* About 40 % quieter than first built (N-8.2): the hero triangle stays the strongest green on the page. */
   & .ps-footer-logo .ps-logo-signal {
-    filter: drop-shadow(0 0 1.2vw rgba(57, 255, 20, 0.45));
+    opacity: 0.6;
+    filter: drop-shadow(0 0 0.7vw rgba(57, 255, 20, 0.27));
   }
 
   & .ps-footer-cta {
