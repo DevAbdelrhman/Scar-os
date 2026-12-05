@@ -416,3 +416,19 @@ Phases 1–4 were built together before the first commit, so they share one comm
     - `app/layout.tsx` loads Alexandria with `preload: false` because the root layout is shared and English pages don't use it.
     - Preloading it would likely remove that relayout on `/ar`, but English pages would download it too. That trade-off is the director's call; not changed.
   - Raw Lighthouse JSON is not committed (5 MB); it was kept locally.
+
+## B4 (N-8.4) · Skip link only on keyboard focus · 10:47
+- Finding: in `99-final/home_en_390.png` the link was not focused. That full-page capture also pushes the fixed header about 65 px down: it paints the area above the viewport, where the parked link (`translateY(-200%)`, fully opaque) sat. A capture artefact, but it exposed two real weaknesses:
+  - the link was opaque while parked;
+  - it was revealed on any `:focus`, not just keyboard focus.
+- Done: the parked link is now `opacity: 0` and `pointer-events: none`, and only `:focus-visible` brings it in (opacity 1, slides down).
+- Verified at 390 and 1440 on `/`:
+  - at rest: `top −88`, opacity 0;
+  - after a mouse click: still hidden;
+  - first Tab: `top 16`, opacity 1, focused, with the deep-green ring;
+  - Enter moves focus to `main`.
+  - Programmatic focus before any pointer use also shows it; that is Chromium's `:focus-visible` rule.
+- Files: `styles/public/base.css`.
+- Checks: lint and build ✓.
+- Screenshots: `screenshots/06-polish/b4/skip_tab_{390,1440}.png` and `skip_top.png` (crop of the night-run artefact).
+- Known issues: none.

@@ -110,10 +110,16 @@ html:has(> body > .public-site) {
     color: var(--ps-ink);
     font-weight: 600;
     transform: translateY(-200%);
+    /* Parked above the viewport and transparent (N-8.4): only keyboard focus shows it, never a
+       mouse or programmatic focus, nor a capture that paints the area above the page. */
+    opacity: 0;
+    pointer-events: none;
   }
 
-  & .ps-skip:focus {
+  & .ps-skip:focus-visible {
     transform: none;
+    opacity: 1;
+    pointer-events: auto;
     outline-color: var(--ps-signal-deep);
   }
 
