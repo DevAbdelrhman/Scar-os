@@ -26,6 +26,25 @@ export function DivisionsPage({ locale }: { locale: Locale }) {
       <PageIntro title={d.title} lead={d.lead} />
       <SectionRail label={d.index} items={divisions.map((x) => ({ id: x.slug, name: x.name }))} />
 
+      {/* Overview: all eight at a glance before the long blocks (N-6). */}
+      <nav className="ps-container ps-jump" aria-label={d.index}>
+        <ol>
+          {divisions.map((division, i) => (
+            <li key={division.slug}>
+              <a href={`#${division.slug}`}>
+                <span className="ps-jump-num ps-mono" dir="ltr">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="ps-jump-name" lang="en">
+                  {division.name}
+                </span>
+                <span className="ps-jump-line">{division.service.title[locale]}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
       <div className="ps-container ps-divisions">
         {divisions.map((division, i) => (
           <article key={division.slug} id={division.slug} className="ps-division" aria-labelledby={`${division.slug}-title`}>
