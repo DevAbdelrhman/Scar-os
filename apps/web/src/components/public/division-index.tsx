@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import type { Locale } from "@/i18n/config";
+import { formatIndex, indexDir } from "@/i18n/number";
 import { ArrowForward, Triangle } from "./icons";
 
 export type DivisionIndexItem = {
@@ -41,7 +43,7 @@ export function DivisionVisual({
  * panel beside the list (crossfade) and marks the row with the green triangle.
  * Mobile: each row carries its own 16:10 image; the panel is hidden.
  */
-export function DivisionIndex({ items }: { items: DivisionIndexItem[] }) {
+export function DivisionIndex({ locale, items }: { locale: Locale; items: DivisionIndexItem[] }) {
   const [active, setActive] = useState(0);
 
   return (
@@ -75,8 +77,8 @@ export function DivisionIndex({ items }: { items: DivisionIndexItem[] }) {
           <figure key={item.slug} className={`ps-dindex-frame${i === active ? " is-active" : ""}`}>
             <DivisionVisual name={item.name} image={item.image} sizes="(min-width: 64em) 38vw, 1px" />
             <figcaption>
-              <span className="ps-mono" dir="ltr">
-                {String(i + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+              <span className="ps-mono" dir={indexDir(locale)}>
+                {formatIndex(i + 1, items.length, locale)}
               </span>
               <span lang="en">{item.name}</span>
             </figcaption>

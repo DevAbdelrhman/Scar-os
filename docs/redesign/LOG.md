@@ -276,3 +276,29 @@ Phases 1–4 were built together before the first commit, so they share one comm
 - Files: `src/i18n/config.ts` (director's patch), `tests/smoke.spec.ts`.
 - Checks: lint ✓, build ✓, new test 2/2.
 - Known issues: none.
+
+## A1 · Numbers in Arabic read right to left · 09:55
+- Done:
+  - New helper `src/i18n/number.ts` (client-safe, types-only import):
+    - `formatNumber(n, locale)` and `formatIndex(n, total, locale)`: EN `01 / 06`, AR `1 / 6`;
+    - `indexDir(locale)`: `ltr` in EN; in AR no `dir`, so the label flows RTL with the current number on the right.
+  - Every index now uses it:
+    1. `SectionHead` `N / M` (Home, About, case study: 16 heads; `locale` is now a required prop).
+    2. Section rail numbers (Home, About, case study, Divisions).
+    3. Home "What you get" service numbers.
+    4. Home division-index panel caption `N / 8`.
+    5. About story timeline numbers.
+    6. About "How a project runs" step numbers.
+    7. Divisions overview tile numbers.
+    8. Divisions block index `N / 8`.
+    9. Case-study mission step numbers.
+    10. Case-study status `3 / 6` (no longer LTR-isolated in AR).
+    11. Team profile `N / 10`.
+    12. 404 mark (no forced LTR in AR; it is symmetric).
+  - The mobile menu shows no numbers, so nothing changed there.
+  - Unchanged and still LTR-isolated: phone numbers, email, coordinates, years inside sentences, `©`.
+- Files: `src/i18n/number.ts` (new); `section-head.tsx`, `section-rail.tsx`, `division-index.tsx`; `pages/home-page.tsx`, `about-page.tsx`, `divisions-page.tsx`, `case-study-page.tsx`, `team-member-page.tsx`, `not-found-page.tsx`.
+- Checks: typecheck, lint and build ✓.
+- Verified by eye on `/ar`, `/ar/about`, `/ar/divisions`, the case study, a team profile and the 404, at 1440 and 390. EN is unchanged (`01 / 08`).
+- Screenshots: `screenshots/06-polish/a1/*_{1440,390}.png` (home-shead, home-services, home-dindex, home-rail, about-timeline, about-steps, div-jump, div-index, case-steps, case-status, team-index, 404, en-*).
+- Known issues: the "السحابة وDevOps" join is visible in `div-jump_390`; it is fixed in B1.

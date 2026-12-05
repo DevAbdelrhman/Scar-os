@@ -16,6 +16,7 @@ import { PublicShell } from "../public-shell";
 import { SectionHead } from "../section-head";
 import { SectionRail } from "../section-rail";
 import { TeamGrid } from "../team-grid";
+import { formatNumber, indexDir } from "@/i18n/number";
 
 // Home hero (N-1): art-directed stills. Swap the sources here; nothing else changes.
 // `portrait` must match the media query in styles/public/sections.css (hero block).
@@ -150,13 +151,13 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </ul>
       </section>
 
-      <SectionRail label={t.a11y.sections} items={rail} />
+      <SectionRail locale={locale} label={t.a11y.sections} items={rail} />
 
       {/* ---------- 01 About ---------- */}
       <section id="about" className="ps-section ps-about" aria-labelledby="about-title">
         <div className="ps-container ps-about-grid">
           <div className="ps-about-copy">
-            <SectionHead index={1} total={total} name={h.sections.about} title={h.about.heading} id="about-title" />
+            <SectionHead locale={locale} index={1} total={total} name={h.sections.about} title={h.about.heading} id="about-title" />
             <p className="ps-about-body">{h.about.body}</p>
             <Link className="ps-link" href={href("/about")}>
               {h.about.link}
@@ -177,7 +178,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       {/* ---------- 02 Services: what you get ---------- */}
       <section id="services" className="ps-section ps-light" aria-labelledby="services-title">
         <div className="ps-container">
-          <SectionHead
+          <SectionHead locale={locale}
             index={2}
             total={total}
             name={h.sections.services}
@@ -189,8 +190,8 @@ export async function HomePage({ locale }: { locale: Locale }) {
           <ol className="ps-services">
             {divisions.map((d, i) => (
               <li key={d.slug}>
-                <span className="ps-services-num ps-mono" dir="ltr" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
+                <span className="ps-services-num ps-mono" dir={indexDir(locale)} aria-hidden="true">
+                  {formatNumber(i + 1, locale)}
                 </span>
                 <h3 className="ps-services-title">
                   <Link className="ps-services-link" href={`${href("/contact")}?service=${d.slug}#form`}>
@@ -208,7 +209,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       {/* ---------- 03 Divisions: who delivers it ---------- */}
       <section id="divisions" className="ps-section" aria-labelledby="divisions-title">
         <div className="ps-container">
-          <SectionHead
+          <SectionHead locale={locale}
             index={3}
             total={total}
             name={h.sections.divisions}
@@ -218,6 +219,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
             className="ps-shead--split"
           />
           <DivisionIndex
+            locale={locale}
             items={divisions.map((d) => {
               const src = divisionImageSrc(d);
               return {
@@ -236,7 +238,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       {/* ---------- 04 Selected work: SCAR Drone featured ---------- */}
       <section id="work" className="ps-section ps-work" aria-labelledby="work-title">
         <div className="ps-container">
-          <SectionHead index={4} total={total} name={h.sections.work} title={h.work.heading} lead={h.work.lead} id="work-title" className="ps-shead--split" />
+          <SectionHead locale={locale} index={4} total={total} name={h.sections.work} title={h.work.heading} lead={h.work.lead} id="work-title" className="ps-shead--split" />
         </div>
         <article className="ps-feature" aria-labelledby="feature-title">
           <div className="ps-feature-media">
@@ -310,7 +312,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       {/* ---------- 05 Team ---------- */}
       <section id="team" className="ps-section ps-team-section" aria-labelledby="team-title">
         <div className="ps-container">
-          <SectionHead index={5} total={total} name={h.sections.team} title={h.team.heading} lead={h.team.lead} id="team-title" className="ps-shead--split" />
+          <SectionHead locale={locale} index={5} total={total} name={h.sections.team} title={h.team.heading} lead={h.team.lead} id="team-title" className="ps-shead--split" />
           <TeamGrid locale={locale} />
         </div>
       </section>
@@ -319,7 +321,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       <section id="contact" className="ps-section ps-light ps-contact" aria-labelledby="contact-title">
         <div className="ps-container ps-contact-grid">
           <div className="ps-contact-intro">
-            <SectionHead index={6} total={total} name={h.sections.contact} title={h.contact.heading} lead={h.contact.lead} id="contact-title" />
+            <SectionHead locale={locale} index={6} total={total} name={h.sections.contact} title={h.contact.heading} lead={h.contact.lead} id="contact-title" />
             <Channels locale={locale} variant="compact" />
             <p className="ps-contact-careers">
               {h.contact.careers}{" "}

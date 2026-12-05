@@ -9,6 +9,7 @@ import { fmt, getDictionary, localeHref } from "@/i18n";
 import { pageMetadata } from "@/i18n/metadata";
 import { ArrowBack, ArrowExternal, ArrowForward, PlatformIcon } from "../icons";
 import { PublicShell } from "../public-shell";
+import { formatIndex, indexDir } from "@/i18n/number";
 
 export function teamMemberMetadata(locale: Locale, slug: string): Metadata {
   const member = getMember(slug);
@@ -56,8 +57,8 @@ export function TeamMemberPage({ locale, slug }: { locale: Locale; slug: string 
                 {t.teamPage.all}
               </Link>
               <p className="ps-index">
-                <span className="ps-index-num" dir="ltr">
-                  {String(index + 1).padStart(2, "0")} / {String(team.length).padStart(2, "0")}
+                <span className="ps-index-num" dir={indexDir(locale)}>
+                  {formatIndex(index + 1, team.length, locale)}
                 </span>
               </p>
               <h1 id="member-name" className="ps-h1 ps-profile-name">

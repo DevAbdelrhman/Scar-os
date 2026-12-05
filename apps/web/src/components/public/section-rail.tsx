@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { Locale } from "@/i18n/config";
+import { formatNumber, indexDir } from "@/i18n/number";
 import { Triangle } from "./icons";
 
 /**
  * Slim vertical section rail for long pages (desktop only). The green triangle marks the section in view.
  * Purely a shortcut: every section is also reachable by normal scrolling and the skip link.
  */
-export function SectionRail({ label, items }: { label: string; items: { id: string; name: string }[] }) {
+export function SectionRail({ locale, label, items }: { locale: Locale; label: string; items: { id: string; name: string }[] }) {
   const [active, setActive] = useState<string | undefined>(undefined);
 
   useEffect(() => {
@@ -30,8 +32,8 @@ export function SectionRail({ label, items }: { label: string; items: { id: stri
         {items.map((item, index) => (
           <li key={item.id}>
             <a href={`#${item.id}`} aria-current={active === item.id ? "true" : undefined}>
-              <span className="ps-rail-num" dir="ltr">
-                {String(index + 1).padStart(2, "0")}
+              <span className="ps-rail-num" dir={indexDir(locale)}>
+                {formatNumber(index + 1, locale)}
               </span>
               <span className="ps-rail-name">{item.name}</span>
               <Triangle className="ps-rail-marker" />

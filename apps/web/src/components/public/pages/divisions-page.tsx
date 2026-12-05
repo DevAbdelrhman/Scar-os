@@ -10,6 +10,7 @@ import { ArrowForward } from "../icons";
 import { CtaBand, PageIntro } from "../page-parts";
 import { PublicShell } from "../public-shell";
 import { SectionRail } from "../section-rail";
+import { formatIndex, formatNumber, indexDir } from "@/i18n/number";
 
 export function divisionsMetadata(locale: Locale) {
   const t = getDictionary(locale);
@@ -24,7 +25,7 @@ export function DivisionsPage({ locale }: { locale: Locale }) {
   return (
     <PublicShell locale={locale}>
       <PageIntro title={d.title} lead={d.lead} />
-      <SectionRail label={d.index} items={divisions.map((x) => ({ id: x.slug, name: x.name }))} />
+      <SectionRail locale={locale} label={d.index} items={divisions.map((x) => ({ id: x.slug, name: x.name }))} />
 
       {/* Overview: all eight at a glance before the long blocks (N-6). */}
       <nav className="ps-container ps-jump" aria-label={d.index}>
@@ -32,8 +33,8 @@ export function DivisionsPage({ locale }: { locale: Locale }) {
           {divisions.map((division, i) => (
             <li key={division.slug}>
               <a href={`#${division.slug}`}>
-                <span className="ps-jump-num ps-mono" dir="ltr">
-                  {String(i + 1).padStart(2, "0")}
+                <span className="ps-jump-num ps-mono" dir={indexDir(locale)}>
+                  {formatNumber(i + 1, locale)}
                 </span>
                 <span className="ps-jump-name" lang="en">
                   {division.name}
@@ -61,8 +62,8 @@ export function DivisionsPage({ locale }: { locale: Locale }) {
             </figure>
             <header className="ps-division-head">
               <p className="ps-index">
-                <span className="ps-index-num" dir="ltr">
-                  {String(i + 1).padStart(2, "0")} / {String(divisions.length).padStart(2, "0")}
+                <span className="ps-index-num" dir={indexDir(locale)}>
+                  {formatIndex(i + 1, divisions.length, locale)}
                 </span>
               </p>
               <h2 id={`${division.slug}-title`} className="ps-division-name" lang="en">

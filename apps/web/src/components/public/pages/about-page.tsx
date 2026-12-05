@@ -10,13 +10,13 @@ import { PublicShell } from "../public-shell";
 import { SectionHead } from "../section-head";
 import { SectionRail } from "../section-rail";
 import { TeamGrid } from "../team-grid";
+import { formatNumber, indexDir } from "@/i18n/number";
 
 export function aboutMetadata(locale: Locale) {
   const t = getDictionary(locale);
   return pageMetadata({ locale, path: "/about", title: t.meta.about.title, description: t.meta.about.description });
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
 
 export function AboutPage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
@@ -34,11 +34,11 @@ export function AboutPage({ locale }: { locale: Locale }) {
     <PublicShell locale={locale}>
       <PageIntro title={a.title} lead={a.lead} />
       <ImageBand src="/images/scar/concrete-atrium.png" alt={t.home.about.imageAlt} priority />
-      <SectionRail label={t.a11y.sections} items={rail} />
+      <SectionRail locale={locale} label={t.a11y.sections} items={rail} />
 
       <section id="how" className="ps-section" aria-labelledby="how-title">
         <div className="ps-container ps-split">
-          <SectionHead index={1} total={total} name={a.sections.how} title={a.how.heading} id="how-title" />
+          <SectionHead locale={locale} index={1} total={total} name={a.sections.how} title={a.how.heading} id="how-title" />
           <div className="ps-split-body">
             <p className="ps-about-body">{a.how.body}</p>
             <Link className="ps-link" href={localeHref(locale, "/divisions")}>
@@ -51,7 +51,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
 
       <section id="story" className="ps-section ps-section--tight-top" aria-labelledby="story-title">
         <div className="ps-container">
-          <SectionHead index={2} total={total} name={a.sections.story} title={a.story.heading} id="story-title" />
+          <SectionHead locale={locale} index={2} total={total} name={a.sections.story} title={a.story.heading} id="story-title" />
           <ol className="ps-timeline">
             {a.story.steps.map((step, i) => {
               const now = i === a.story.steps.length - 1;
@@ -60,8 +60,8 @@ export function AboutPage({ locale }: { locale: Locale }) {
                   <span className="ps-timeline-mark" aria-hidden="true">
                     {now ? <Triangle /> : null}
                   </span>
-                  <span className="ps-timeline-num ps-mono" dir="ltr">
-                    {pad(i + 1)}
+                  <span className="ps-timeline-num ps-mono" dir={indexDir(locale)}>
+                    {formatNumber(i + 1, locale)}
                   </span>
                   <h3 className="ps-timeline-tag">{step.tag}</h3>
                   <p>{step.line}</p>
@@ -82,12 +82,12 @@ export function AboutPage({ locale }: { locale: Locale }) {
 
       <section id="approach" className="ps-section ps-light" aria-labelledby="approach-title">
         <div className="ps-container">
-          <SectionHead index={3} total={total} name={a.sections.approach} title={a.approach.heading} id="approach-title" />
+          <SectionHead locale={locale} index={3} total={total} name={a.sections.approach} title={a.approach.heading} id="approach-title" />
           <ol className="ps-steps">
             {a.approach.steps.map((step, i) => (
               <li key={step.title}>
-                <span className="ps-steps-num ps-mono" dir="ltr">
-                  {pad(i + 1)}
+                <span className="ps-steps-num ps-mono" dir={indexDir(locale)}>
+                  {formatNumber(i + 1, locale)}
                 </span>
                 <h3 className="ps-h3">{step.title}</h3>
                 <p>{step.line}</p>
@@ -99,7 +99,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
 
       <section id="recognition" className="ps-section" aria-labelledby="recognition-title">
         <div className="ps-container">
-          <SectionHead index={4} total={total} name={a.sections.recognition} title={a.recognition.heading} id="recognition-title" />
+          <SectionHead locale={locale} index={4} total={total} name={a.sections.recognition} title={a.recognition.heading} id="recognition-title" />
           <div className="ps-recognition">
             <figure className="ps-recognition-photo">
               <Image src="/images/journey/hackathon-04.webp" alt={a.recognition.photoAlt} fill sizes="(min-width: 64em) 58vw, 100vw" />
@@ -130,7 +130,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
 
       <section id="team" className="ps-section" aria-labelledby="team-title">
         <div className="ps-container">
-          <SectionHead index={5} total={total} name={a.sections.team} title={a.team.heading} lead={a.team.lead} id="team-title" className="ps-shead--split" />
+          <SectionHead locale={locale} index={5} total={total} name={a.sections.team} title={a.team.heading} lead={a.team.lead} id="team-title" className="ps-shead--split" />
           <TeamGrid locale={locale} />
         </div>
       </section>

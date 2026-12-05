@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary, localeHref } from "@/i18n";
 import { ArrowForward, Triangle } from "../icons";
 import { PublicShell } from "../public-shell";
+import { indexDir } from "@/i18n/number";
 
 export function NotFoundPage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
@@ -11,7 +12,7 @@ export function NotFoundPage({ locale }: { locale: Locale }) {
     <PublicShell locale={locale}>
       <section className="ps-nf" aria-labelledby="nf-title">
         <div className="ps-container ps-nf-inner">
-          <p className="ps-nf-code" aria-hidden="true" dir="ltr">
+          <p className="ps-nf-code" aria-hidden="true" dir={indexDir(locale)}>
             <span>4</span>
             <Triangle className="ps-nf-mark" />
             <span>4</span>

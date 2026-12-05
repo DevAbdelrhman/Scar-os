@@ -14,8 +14,8 @@ import { PublicShell } from "../public-shell";
 import { SectionHead } from "../section-head";
 import { SectionRail } from "../section-rail";
 import { TeamGrid } from "../team-grid";
+import { formatNumber, indexDir } from "@/i18n/number";
 
-const pad = (n: number) => String(n).padStart(2, "0");
 
 export async function caseStudyMetadata(locale: Locale, slug: string): Promise<Metadata> {
   const local = getStaticCase(slug);
@@ -119,11 +119,11 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
         </div>
       </section>
 
-      <SectionRail label={t.a11y.sections} items={rail} />
+      <SectionRail locale={locale} label={t.a11y.sections} items={rail} />
 
       <section id="problem" className="ps-section" aria-labelledby="problem-title">
         <div className="ps-container">
-          <SectionHead index={1} total={total} name={s.problem} title={c.problem.heading[locale]} lead={c.problem.lead[locale]} id="problem-title" className="ps-shead--split" />
+          <SectionHead locale={locale} index={1} total={total} name={s.problem} title={c.problem.heading[locale]} lead={c.problem.lead[locale]} id="problem-title" className="ps-shead--split" />
           <ul className="ps-triad">
             {c.problem.items.map((item) => (
               <li key={item.title.en}>
@@ -138,7 +138,7 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
       <section id="solution" className="ps-section ps-section--tight-top" aria-labelledby="solution-title">
         <div className="ps-container ps-solution">
           <div>
-            <SectionHead index={2} total={total} name={s.solution} title={c.solution.heading[locale]} id="solution-title" />
+            <SectionHead locale={locale} index={2} total={total} name={s.solution} title={c.solution.heading[locale]} id="solution-title" />
             <ul className="ps-stack">
               {c.solution.items.map((item) => (
                 <li key={item.title.en}>
@@ -156,7 +156,7 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
 
       <section id="agents" className="ps-section" aria-labelledby="agents-title">
         <div className="ps-container">
-          <SectionHead index={3} total={total} name={s.agents} title={c.agents.heading[locale]} lead={c.agents.lead[locale]} id="agents-title" className="ps-shead--split" />
+          <SectionHead locale={locale} index={3} total={total} name={s.agents} title={c.agents.heading[locale]} lead={c.agents.lead[locale]} id="agents-title" className="ps-shead--split" />
           <ul className="ps-agents">
             {c.agents.items.map((agent) => (
               <li key={agent.name.en}>
@@ -177,12 +177,12 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
 
       <section id="mission" className="ps-section ps-light" aria-labelledby="mission-title">
         <div className="ps-container">
-          <SectionHead index={4} total={total} name={s.mission} title={c.mission.heading[locale]} lead={c.mission.lead[locale]} id="mission-title" className="ps-shead--split" />
+          <SectionHead locale={locale} index={4} total={total} name={s.mission} title={c.mission.heading[locale]} lead={c.mission.lead[locale]} id="mission-title" className="ps-shead--split" />
           <ol className="ps-steps ps-steps--six">
             {c.mission.steps.map((step, i) => (
               <li key={step.title.en}>
-                <span className="ps-steps-num ps-mono" dir="ltr">
-                  {pad(i + 1)}
+                <span className="ps-steps-num ps-mono" dir={indexDir(locale)}>
+                  {formatNumber(i + 1, locale)}
                 </span>
                 <h3 className="ps-h3">{step.title[locale]}</h3>
                 <p>{step.line[locale]}</p>
@@ -195,7 +195,7 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
 
       <section id="trust" className="ps-section" aria-labelledby="trust-title">
         <div className="ps-container">
-          <SectionHead index={5} total={total} name={s.trust} title={c.zeroExploit.heading[locale]} lead={c.zeroExploit.lead[locale]} id="trust-title" className="ps-shead--split" />
+          <SectionHead locale={locale} index={5} total={total} name={s.trust} title={c.zeroExploit.heading[locale]} lead={c.zeroExploit.lead[locale]} id="trust-title" className="ps-shead--split" />
           <div className="ps-scope">
             <div>
               <h3 className="ps-scope-title">{t.caseStudy.does}</h3>
@@ -219,10 +219,10 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
 
       <section id="status" className="ps-section ps-section--tight-top" aria-labelledby="status-title">
         <div className="ps-container ps-split">
-          <SectionHead index={6} total={total} name={s.status} title={c.status.heading[locale]} lead={c.status.lead[locale]} id="status-title" />
+          <SectionHead locale={locale} index={6} total={total} name={s.status} title={c.status.heading[locale]} lead={c.status.lead[locale]} id="status-title" />
           <div className="ps-split-body">
             <p className="ps-status-count">
-              <span className="ps-mono" dir="ltr">
+              <span className="ps-mono" dir={indexDir(locale)}>
                 {done} / {c.status.components.length}
               </span>{" "}
               {t.caseStudy.achieved}
@@ -243,7 +243,7 @@ function StaticCase({ locale, c }: { locale: Locale; c: StaticCaseStudy }) {
 
       <section id="team" className="ps-section" aria-labelledby="case-team-title">
         <div className="ps-container">
-          <SectionHead index={7} total={total} name={s.team} title={t.caseStudy.teamLead} id="case-team-title" />
+          <SectionHead locale={locale} index={7} total={total} name={s.team} title={t.caseStudy.teamLead} id="case-team-title" />
           <TeamGrid locale={locale} />
         </div>
       </section>

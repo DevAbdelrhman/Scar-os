@@ -1,7 +1,9 @@
-const pad = (n: number) => String(n).padStart(2, "0");
+import type { Locale } from "@/i18n/config";
+import { formatIndex, indexDir } from "@/i18n/number";
 
-/** Section index "01 / 06  Name" (Geist Mono numbers) + heading + optional lead. */
+/** Section index "01 / 06  Name" ("1 / 6" in Arabic, see formatIndex) + heading + optional lead. */
 export function SectionHead({
+  locale,
   index,
   total,
   name,
@@ -11,6 +13,7 @@ export function SectionHead({
   as: Heading = "h2",
   className = "",
 }: {
+  locale: Locale;
   index?: number;
   total?: number;
   name?: string;
@@ -25,8 +28,8 @@ export function SectionHead({
       {name ? (
         <p className="ps-index">
           {index && total ? (
-            <span className="ps-index-num" dir="ltr">
-              {pad(index)} / {pad(total)}
+            <span className="ps-index-num" dir={indexDir(locale)}>
+              {formatIndex(index, total, locale)}
             </span>
           ) : null}
           <span className="ps-index-name">{name}</span>
