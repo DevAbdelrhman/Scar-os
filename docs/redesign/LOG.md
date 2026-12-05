@@ -206,3 +206,18 @@ Phases 1–4 were built together before the first commit, so they share one comm
   - EN and AR alt text in `content/case-studies.ts` (`media.exploded`/`explodedAlt`).
 - Checks: lint ✓ · build ✓ · 1440 EN and 390 AR visual ✓ · no overflow ✓
 - Self-score: 4.
+
+## N-6.4 · Team profile: sticky portrait · 03:03 · commit fecf23c
+- Done:
+  - The hero and the detail blocks now share one two-column layout. On desktop the portrait is sticky below the header while the head and the details scroll beside it, so the column under the photo is no longer empty.
+  - Labels sit beside their content from 80em and stack below that.
+  - Mobile order is unchanged.
+  - AR: the LTR toolkit chips keep their order but start on the right, next to their label.
+- Decision: the alternate portraits (`*-alt.webp`) are casual (a football jersey, a café) and would read as off-brand, so they are not used.
+- Files: `pages/team-member-page.tsx`, `styles/public/pages.css`.
+- Checks:
+  - lint ✓ · build ✓
+  - 1440 EN and AR: the photo stays at top 104 px after scrolling ✓
+  - 390 EN and AR: not sticky, normal flow ✓ · no overflow ✓
+- Self-score: 4.5.
+- Known issues: in AR the line can wrap between the two words of an isolated Latin run, e.g. "SCAR | Drone". It is rare and left as is; a no-break space inside runs could overflow on mobile.
