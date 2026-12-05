@@ -7,7 +7,7 @@ import { getDictionary, localeHref } from "@/i18n";
 import { pageMetadata } from "@/i18n/metadata";
 import { CareerForm } from "../career-form";
 import { Channels } from "../channels";
-import { ArrowForward } from "../icons";
+import { ArrowDown, ArrowForward } from "../icons";
 import { LeadForm } from "../lead-form";
 import { ImageBand, PageIntro } from "../page-parts";
 import { PublicShell } from "../public-shell";
@@ -138,7 +138,13 @@ export function CareersPage({ locale }: { locale: Locale }) {
   const c = t.careersPage;
   return (
     <PublicShell locale={locale}>
-      <PageIntro title={c.title} lead={c.lead} />
+      <PageIntro title={c.title} lead={c.lead}>
+        {/* Straight to the form: on mobile it sits below the "Why SCAR" block (N-6). */}
+        <a className="ps-btn ps-btn--signal ps-intro-jump" href="#apply">
+          {c.formHeading}
+          <ArrowDown />
+        </a>
+      </PageIntro>
       <section className="ps-section ps-section--tight-top" aria-label={c.formHeading}>
         <div className="ps-container ps-contact-grid">
           <div className="ps-why">
@@ -155,7 +161,7 @@ export function CareersPage({ locale }: { locale: Locale }) {
               <Image src="/images/journey/faculty-01.webp" alt="" fill sizes="(min-width: 64em) 35vw, 100vw" />
             </figure>
           </div>
-          <div className="ps-form-panel">
+          <div id="apply" className="ps-form-panel">
             <h2 className="ps-h3 ps-form-heading">{c.formHeading}</h2>
             <CareerForm locale={locale} t={t.forms} privacyHref={localeHref(locale, "/privacy")} />
           </div>
