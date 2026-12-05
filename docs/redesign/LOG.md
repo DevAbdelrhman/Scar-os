@@ -81,3 +81,31 @@ Phases 1–4 were built together before the first commit, so they share one comm
 - Checks: lint ✓ · build ✓ · /os/login untouched (`scar-logo.tsx` is not modified) · visual 1440 EN, 390 AR ✓ · no overflow (the footer clips its own bleed).
 - Self-score: 4.5.
 - Known issues: none.
+
+## N-4.4 · Services as an editorial index · 02:14 · commit d6121c3
+- Done:
+  - "What you get" is a 2 × 4 index on the light section: Geist Mono numbers, 24–32 px titles, hairline separators. One column on mobile.
+  - Each entry is a link to `/contact?service=<slug>#form`, which preselects the service.
+  - Hover/focus draws a 2 px `#167A06` underline under the title (from the inline start, so it mirrors in AR) and nudges the arrow.
+- Files: `pages/home-page.tsx`, `styles/public/sections.css`.
+- Checks: lint ✓ · build ✓ · visual 1440 EN (hover), 390 AR ✓
+- Self-score: 4.5.
+- Known issues: none.
+
+## N-4.5 · Scroll reveals · 02:14 · commit 682cf2b
+- Done:
+  - `components/public/reveal.tsx`, mounted once in `PublicShell`, uses one IntersectionObserver per page. Section heads and list rows (units, services, team, timeline, steps, agents, cases, directory, policy and others) fade in and rise 1.25 rem, once, with a 60 ms sibling stagger.
+  - Progressive enhancement: nothing is hidden until JS arms the root with `data-reveal="on"`.
+  - Reduced motion: the script never arms, and the reduced-motion block forces `.ps-reveal` visible.
+  - It re-arms on client navigation. The section rail stays (Home, About, Divisions, case study).
+- Checks: lint ✓ · build ✓. After a full scroll no reveal target is left hidden on 11 routes (EN and AR Home included). Reduced motion: not armed, all heads visible, hero lines static ✓
+- Self-score: 4.
+- Known issues: this reverses my earlier "no scroll reveals" call, which was Direction A's single-motion-moment reading. The director's N-4.5 takes precedence.
+
+## N-4.6 · Capture script loads lazy images · 02:14 · commit aab71e2
+- Done: `settle()` waits for the reveal script, switches lazy images to eager, scrolls through, waits for every image to load, and marks reveals shown before each full-page shot.
+- Checks: `screenshots/04b-premium/`: team portraits, division panel and footer wordmark all render. /os/login is still pixel-identical to 00-before (1440 and 390) ✓
+- Screenshots: `screenshots/04b-premium/`
+
+## N-4.7 · LOG written
+- Done: the combined entry for phases 1–4 plus one entry per N-4 item above.
