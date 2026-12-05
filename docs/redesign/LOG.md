@@ -237,3 +237,13 @@ Phases 1–4 were built together before the first commit, so they share one comm
   - Otherwise the page is already balanced at 1440 (why + photo | form), so nothing else changes.
 - Checks: lint ✓ · build ✓ · 1440 EN and 390 AR ✓ · jump verified ✓ · no overflow ✓
 - Self-score: 4.
+
+## 5.5–5.6 · Final performance and a11y fixes · 03:19 · commits a4080c8, 811391a
+- 5.5:
+  - On mobile the hero lead is the LCP element. It faded in from transparent after 0.8 s, so LCP trailed FCP by up to 1.1 s (3.0 s EN, 3.6 s AR).
+  - The hero foot now only lifts (no fade) and starts with the headline at 0.35 s. LCP now equals FCP: about 1.8–1.95 s EN and 2.2–2.5 s AR, with 4× CPU and 1.6 Mbps.
+- 5.6: on mobile the About journey strip is a swipe row. axe flagged it as a scrollable region keyboard users can't reach, so the list is now focusable.
+- Checks:
+  - lint ✓ · build ✓ · smoke 36/36 ✓
+  - axe: 0 violations on 11 routes × EN/AR × 1440/390 (production) ✓
+  - Final vitals table in 99-REPORT-FINAL.md.
