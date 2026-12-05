@@ -2,6 +2,7 @@ import { formatPhone, resolvedCompanyChannels } from "@/content/company";
 import { dirOf, type Locale } from "@/i18n/config";
 import { getDictionary, localeHref } from "@/i18n";
 import { HtmlLang } from "./html-lang";
+import { Reveal } from "./reveal";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader, type NavItem } from "./site-header";
 import "@/styles/public/tokens.css";
@@ -50,6 +51,7 @@ export function PublicShell({
   return (
     <div className="public-site" lang={locale} dir={dirOf(locale)} data-locale={locale}>
       <HtmlLang locale={locale} />
+      <Reveal />
       <a className="ps-skip" href="#main">
         {t.a11y.skip}
       </a>

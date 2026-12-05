@@ -117,6 +117,21 @@ html:has(> body > .public-site) {
     outline-color: var(--ps-signal-deep);
   }
 
+  /* ---------- Scroll reveal (N-4.5) ----------
+     Only active once components/public/reveal.tsx has run, and never under reduced motion. */
+  &[data-reveal="on"] .ps-reveal {
+    opacity: 0;
+    translate: 0 1.25rem;
+    transition:
+      opacity 0.8s var(--ps-ease-out) var(--ps-reveal-delay, 0ms),
+      translate 0.9s var(--ps-ease-out) var(--ps-reveal-delay, 0ms);
+  }
+
+  &[data-reveal="on"] .ps-reveal.is-in {
+    opacity: 1;
+    translate: none;
+  }
+
   /* ---------- Layout ---------- */
   & .ps-container {
     width: min(100% - 2 * var(--ps-gutter), var(--ps-max));
@@ -383,6 +398,11 @@ html:has(> body > .public-site) {
       transition-duration: 0.01ms !important;
       transition-delay: 0ms !important;
       scroll-behavior: auto !important;
+    }
+
+    & .ps-reveal {
+      opacity: 1 !important;
+      translate: none !important;
     }
   }
 }
