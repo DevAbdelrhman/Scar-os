@@ -1,5 +1,7 @@
-import type { Metadata } from "next";
-import { PublicProjectsPage } from "@/components/public-site";
+import { ProjectsPage, projectsMetadata } from "@/components/public/pages/projects-page";
 
-export const metadata: Metadata = { title: "Projects", description: "Published SCAR GROUP case studies and project stories." };
-export default function ProjectsPage() { return <PublicProjectsPage />; }
+export const metadata = projectsMetadata("en");
+
+export default function Page() {
+  return <ProjectsPage locale="en" />;
+}

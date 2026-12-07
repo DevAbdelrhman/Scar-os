@@ -504,9 +504,10 @@ body { background: #fff; color: var(--ink); }
 .login-footer { margin: 18px 0 0!important; padding-top: 16px; border-top: 1px solid #eceef0; text-align: center; }
 .os-loading-screen { display: grid; min-height: 100svh; place-items: center; overflow: hidden; padding: 24px; background: radial-gradient(ellipse at 50% 44%,rgba(57,255,20,.075),transparent 42%),#f5f5f5; }
 .os-loading-card { display: grid; justify-items: center; width: min(390px,100%); padding: 44px 32px 38px; border: 1px solid #e0e3df; border-radius: 12px; background: rgba(255,255,255,.92); box-shadow: 0 24px 70px rgba(8,11,13,.07); text-align: center; animation: scar-rise .3s ease both; }
-.os-loading-card .scar-logo { justify-content: center; }
-.os-loading-card .scar-logo-mark { width: min(190px,62vw); }
-.os-loading-card .scar-logo-type small { color: #777c84; font-size: 7px; }
+.os-loading-card .scar-logo { width: min(220px,100%); justify-content: center; }
+.os-loading-card .scar-logo.stacked .scar-logo-mark { width: 100%; }
+.os-loading-card .scar-logo-type { max-width: 100%; }
+.os-loading-card .scar-logo-type small { color: #777c84; font-size: 7px; letter-spacing: .14em; line-height: 1.5; text-align: center; white-space: normal; }
 .os-loading-indicator { display: flex; align-items: center; gap: 7px; height: 22px; margin: 30px 0 15px; }
 .os-loading-indicator span { width: 7px; height: 7px; border-radius: 50%; background: #39ff14; box-shadow: 0 0 12px rgba(57,255,20,.35); animation: scar-loading-pulse 1s ease-in-out infinite; }
 .os-loading-indicator span:nth-child(2) { animation-delay: .14s; }

@@ -66,7 +66,7 @@ export function OsShell({ children }: { children: ReactNode }) {
     return (
       <main className="os-loading-screen" aria-busy="true">
         <section className="os-loading-card" role="status" aria-live="polite">
-          <ScarLogo tagline />
+          <ScarLogo variant="stacked" tagline />
           <div className="os-loading-indicator" aria-hidden="true">
             <span />
             <span />

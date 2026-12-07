@@ -1,0 +1,17 @@
+# 07 — TASK: Pre-push safety check (read-only review, no product changes)
+
+The owner wants to push `fix/public-site-frontend` to the original repo (`origin`, DevAbdelrhman/Scar-os) so the repo owner can pull everything. Before that, prove that nothing outside the public-site design was broken. Do NOT change product code; do NOT push (the owner pushes himself). If you find a real problem, stop and report it instead of fixing.
+
+## Checks (record every result)
+1. **Scope of the diff** — `git diff --stat 6fe424d..HEAD` and `git diff --name-only 6fe424d..HEAD`. Confirm ZERO changes in: `apps/api/**`, `infra/**`, `docker-compose.yml`, any `Dockerfile`, `package.json` (root and `apps/web`), `package-lock.json`, `apps/web/next.config.ts`, `apps/web/src/app/globals.css`, `apps/web/src/app/os/**`, `apps/web/src/app/portal/**`, every dashboard component (`*-panel.tsx`, `admin-panel`, `client-portal`, `dashboard`, `login-form`, `module-view`, `os-shell`, `preferences-panel`). List every changed path outside `apps/web/src/{components/public,styles/public,i18n,content,app}/`, `apps/web/public/`, `apps/web/scripts/`, `apps/web/tests/`, `docs/`, `.gitignore`, and justify each one.
+2. **Backend untouched** — since `apps/api/**` has no diff, state that explicitly. If Python + pytest are available locally (`python -m pytest` inside `apps/api`), run them; if not, say so (Docker is not required for this check).
+3. **API contract** — compare the request bodies the new forms send with the old components at `6fe424d` (`git show 6fe424d:apps/web/src/components/public-home.tsx`, `public-site.tsx`, `career-application-form.tsx`): same endpoints, same methods, same field names. Call out the only intended differences: `language` follows the page, careers `portfolio_url` sent as `null` when empty. Confirm the case-study GET uses the same path/query.
+4. **Frontend health** — from the repo root: `npm run lint`, `npm run build`; from `apps/web`: `npx playwright test` (all, including the original dashboard tests). All must pass.
+5. **Dashboard still works** — with the dev server on 3000: `/os/login` pixel-identical to `00-before`; `/os`, `/os/profile`, `/portal` return the same status/redirect as before (check against `6fe424d` behaviour: login redirect). No console errors on those pages.
+6. **Nothing secret or junk committed** — search the diff for `.env`, tokens, API keys, passwords, private keys; confirm `.claude/settings.local.json`, `.playwright-mcp/`, `test-results/`, `tsconfig.tsbuildinfo` and screenshots are NOT tracked. Report the total size of added binary files (images/video) and the largest five.
+7. **Clean working tree** — `git status`: anything uncommitted besides `package-lock.json` (pre-existing, must stay out) and `tsconfig.tsbuildinfo`? Commit only docs if needed; never `package-lock.json`.
+8. **Branch state** — `git fetch origin` then `git log --oneline origin/main..HEAD | wc -l` and whether `origin/main` moved since `6fe424d` (`git log --oneline 6fe424d..origin/main`). If main moved, report the commits and whether they touch the same files (possible conflicts) — do not merge or rebase.
+
+## Output
+Write `docs/redesign/07-PRE-PUSH-CHECK.md`: a short verdict line first (**SAFE TO PUSH** or **NOT SAFE: reason**), then one row per check (✓/✗ + evidence), then the exact commands the owner should run to push and open the PR. Commit it (`docs: pre-push safety check`). Then print exactly:
+`Pre-push check: SAFE TO PUSH` or `Pre-push check: NOT SAFE — see 07-PRE-PUSH-CHECK.md`

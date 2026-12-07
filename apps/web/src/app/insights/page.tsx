@@ -1,5 +1,7 @@
-import type { Metadata } from "next";
-import { PublicInsightsPage } from "@/components/public-site";
+import { InsightsPage, insightsMetadata } from "@/components/public/pages/simple-pages";
 
-export const metadata: Metadata = { title: "Insights", description: "Ideas from across SCAR GROUP's technology and creative disciplines." };
-export default function InsightsPage() { return <PublicInsightsPage />; }
+export const metadata = insightsMetadata("en");
+
+export default function Page() {
+  return <InsightsPage locale="en" />;
+}

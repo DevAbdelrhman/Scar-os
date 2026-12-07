@@ -1,5 +1,7 @@
-import { PublicHome } from "@/components/public-home";
+import { HomePage, homeMetadata } from "@/components/public/pages/home-page";
 
-export default function HomePage() {
-  return <PublicHome />;
+export const metadata = homeMetadata("en");
+
+export default function Page() {
+  return <HomePage locale="en" />;
 }

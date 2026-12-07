@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "D:\\Projects\\scar-drone"
+    ],
+    "deny": [
+      "Edit(./apps/api/**)",
+      "Edit(./infra/**)",
+      "Edit(./docker-compose.yml)",
+      "Edit(./**/Dockerfile)",
+      "Edit(./package.json)",
+      "Edit(./package-lock.json)",
+      "Edit(./apps/web/package.json)",
+      "Edit(./apps/web/next.config.ts)",
+      "Edit(./apps/web/src/app/os/**)",
+      "Edit(./apps/web/src/app/portal/**)",
+      "Edit(./apps/web/src/components/*-panel.tsx)",
+      "Edit(./apps/web/src/components/admin-panel.tsx)",
+      "Edit(./apps/web/src/components/client-portal.tsx)",
+      "Edit(./apps/web/src/components/dashboard.tsx)",
+      "Edit(./apps/web/src/components/login-form.tsx)",
+      "Edit(./apps/web/src/components/module-view.tsx)",
+      "Edit(./apps/web/src/components/os-shell.tsx)",
+      "Read(./.env)",
+      "Edit(./.env)",
+      "Bash(git push:*)",
+      "Bash(git merge:*)",
+      "Bash(git rebase:*)",
+      "Bash(git reset:*)",
+      "Bash(git checkout main:*)",
+      "Bash(git branch -D:*)",
+      "Bash(npm install:*)",
+      "Bash(npm i:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(npm audit fix:*)",
+      "Bash(npm update:*)",
+      "Bash(vercel:*)",
+      "Bash(docker:*)"
+    ]
+  }
+}

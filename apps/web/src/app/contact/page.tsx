@@ -1,5 +1,7 @@
-import type { Metadata } from "next";
-import { PublicContactPage } from "@/components/public-site";
+import { ContactPage, contactMetadata } from "@/components/public/pages/simple-pages";
 
-export const metadata: Metadata = { title: "Contact", description: "Start a conversation with SCAR GROUP about your next project." };
-export default function ContactPage() { return <PublicContactPage />; }
+export const metadata = contactMetadata("en");
+
+export default function Page() {
+  return <ContactPage locale="en" />;
+}

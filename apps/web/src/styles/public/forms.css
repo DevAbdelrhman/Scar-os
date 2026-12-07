@@ -1,0 +1,308 @@
+/* Public forms (lead + careers). Own classes, no dependency on the dashboard's .field/.portal-* rules. */
+.public-site {
+  & .ps-form {
+    display: grid;
+    gap: 2rem;
+  }
+
+  & .ps-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  & .ps-form-grid:disabled {
+    opacity: 0.65;
+  }
+
+  & .ps-field {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    min-width: 0;
+  }
+
+  & .ps-field--full {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 40em) {
+    & .ps-form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  & .ps-field label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ps-fg-2);
+  }
+
+  & .ps-field-optional {
+    font-weight: 400;
+    color: var(--ps-fg-3);
+  }
+
+  & .ps-field :is(input, select, textarea) {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--ps-line-strong);
+    border-radius: 0;
+    background-color: rgba(245, 245, 245, 0.03);
+    color: var(--ps-fg);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    transition:
+      border-color 0.2s var(--ps-ease),
+      box-shadow 0.2s var(--ps-ease),
+      background-color 0.2s var(--ps-ease);
+    appearance: none;
+  }
+
+  & .ps-field textarea {
+    min-height: 9rem;
+    resize: vertical;
+  }
+
+  & .ps-field select {
+    padding-inline-end: 2.75rem;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 6l5 5 5-5' fill='none' stroke='%238f969c' stroke-width='1.5'/></svg>");
+    background-repeat: no-repeat;
+    background-size: 1rem;
+    background-position: right 1rem center;
+  }
+
+  &[dir="rtl"] .ps-field select {
+    background-position: left 1rem center;
+  }
+
+  & .ps-field select option {
+    color: #080b0d;
+    background: #fff;
+  }
+
+  & .ps-field :is(input, select, textarea):hover {
+    border-color: var(--ps-fg-3);
+  }
+
+  & .ps-field :is(input, select, textarea):focus-visible {
+    outline: none;
+    border-color: var(--ps-signal);
+    box-shadow: 0 0 0 1px var(--ps-signal);
+  }
+
+  & .ps-field.has-error :is(input, select, textarea) {
+    border-color: #ff6b5e;
+  }
+
+  & .ps-field-hint {
+    font-size: 0.8125rem;
+    color: var(--ps-fg-3);
+  }
+
+  & .ps-field-error {
+    display: flex;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    color: #ff8a7f;
+  }
+
+  & .ps-check {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.25rem 0.875rem;
+  }
+
+  & .ps-check input {
+    appearance: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin: 0.15rem 0 0;
+    border: 1px solid var(--ps-line-strong);
+    background: transparent;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+  }
+
+  & .ps-check input::after {
+    content: "";
+    width: 0.7rem;
+    height: 0.4rem;
+    border-inline-start: 2px solid var(--ps-ink);
+    border-bottom: 2px solid var(--ps-ink);
+    rotate: -45deg;
+    translate: 0 -0.1rem;
+    opacity: 0;
+  }
+
+  & .ps-check input:checked {
+    background: var(--ps-signal);
+    border-color: var(--ps-signal);
+  }
+
+  & .ps-check input:checked::after {
+    opacity: 1;
+  }
+
+  & .ps-check label {
+    font-size: var(--ps-size-small);
+    color: var(--ps-fg-2);
+    cursor: pointer;
+  }
+
+  & .ps-check .ps-field-error {
+    grid-column: 2;
+  }
+
+  & .ps-check.has-error input {
+    border-color: #ff6b5e;
+  }
+
+  & .ps-honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    inset-inline-start: -10000px;
+  }
+
+  & .ps-form-foot {
+    display: grid;
+    gap: 1.5rem;
+    align-items: end;
+  }
+
+  @media (min-width: 40em) {
+    & .ps-form-foot {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 2rem;
+    }
+  }
+
+  & .ps-form-messages {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  & .ps-form-alert {
+    font-size: var(--ps-size-small);
+    color: #ff8a7f;
+  }
+
+  & .ps-form-note {
+    font-size: 0.875rem;
+    color: var(--ps-fg-3);
+  }
+
+  & .ps-form-submit {
+    min-height: 3.25rem;
+    padding-inline: 1.75rem;
+  }
+
+  & .ps-form-submit:disabled {
+    cursor: progress;
+    opacity: 0.8;
+  }
+
+  & .ps-spinner {
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 1.5px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: ps-spin 0.8s linear infinite;
+  }
+
+  & .ps-form-success {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    padding: clamp(2rem, 4vw, 3rem);
+    border: 1px solid var(--ps-line-strong);
+    border-top: 2px solid var(--ps-signal);
+  }
+
+  & .ps-form-success:focus {
+    outline: none;
+  }
+
+  & .ps-form-success button {
+    border: 0;
+    padding-inline: 0;
+    cursor: pointer;
+    color: inherit;
+  }
+
+  /* ----- Forms on light surfaces ----- */
+  & .ps-light .ps-field label,
+  & .ps-light .ps-check label {
+    color: var(--ps-on-paper);
+  }
+
+  & .ps-light :is(.ps-field-optional, .ps-field-hint, .ps-form-note) {
+    color: var(--ps-on-paper-2);
+  }
+
+  & .ps-light .ps-field :is(input, select, textarea) {
+    background-color: #fff;
+    color: var(--ps-on-paper);
+    border-color: rgba(8, 11, 13, 0.22);
+  }
+
+  & .ps-light .ps-field :is(input, select, textarea):hover {
+    border-color: rgba(8, 11, 13, 0.5);
+  }
+
+  & .ps-light .ps-field :is(input, select, textarea):focus-visible {
+    border-color: var(--ps-signal-deep);
+    box-shadow: 0 0 0 1px var(--ps-signal-deep);
+  }
+
+  & .ps-light .ps-field select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 6l5 5 5-5' fill='none' stroke='%234b5258' stroke-width='1.5'/></svg>");
+  }
+
+  & .ps-light :is(.ps-field-error, .ps-form-alert) {
+    color: #b3261e;
+  }
+
+  & .ps-light .ps-field.has-error :is(input, select, textarea),
+  & .ps-light .ps-check.has-error input {
+    border-color: #b3261e;
+  }
+
+  & .ps-light .ps-check input {
+    border-color: rgba(8, 11, 13, 0.35);
+    background: #fff;
+  }
+
+  & .ps-light .ps-check input:checked {
+    background: var(--ps-ink);
+    border-color: var(--ps-ink);
+  }
+
+  & .ps-light .ps-check input::after {
+    border-color: var(--ps-signal);
+  }
+
+  & .ps-light .ps-form-success {
+    border-color: rgba(8, 11, 13, 0.18);
+    border-top-color: var(--ps-signal-deep);
+    background: #fff;
+  }
+}
+
+@keyframes ps-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
